@@ -1,0 +1,30 @@
+% Standalone TRIPOD+AI checklist, submitted as a separate file (not part of the Supplementary Material PDF). Locations are read from main.aux (M-) and supplement.aux (S-) through xr.
+\input{preamble}
+\input{rv_numbers}
+\input{rv3_numbers}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xr}
+\externaldocument[M-]{main}
+\externaldocument[S-]{supplement}
+\newif\ifextended   % false here: sentences kept only for the extended version are skipped (supp_methods.tex)
+\makeatletter\def\input@path{{floats_sup/}{floats/}{sections/}}\makeatother
+\let\origtable\table
+\let\endorigtable\endtable
+\newcommand{\TABFONT}{\scriptsize}
+\renewenvironment{table}[1][]{\origtable[!htbp]\TABFONT\let\footnotesize\scriptsize}{\endorigtable}
+\renewenvironment{table*}[1][]{\begin{table}}{\end{table}}
+\setcounter{topnumber}{5}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{8}
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.7}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}\setlength{\floatsep}{6pt plus 2pt minus 2pt}\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\makeatletter\setlength\@fptop{0pt}\setlength\@fpsep{8pt}\setlength\@fpbot{0pt plus 1fil}\makeatother
+\addtolength{\textheight}{24pt}\addtolength{\topmargin}{-4pt}
+\begin{document}
+\onecolumn
+\small
+\markboth{IEEE Journal of Biomedical and Health Informatics}{}
+\begin{center}{\large\bfseries TRIPOD+AI Checklist}\\[2pt]{\small Emergency Department Deterioration Models Need a Stated Prediction Time and Class-Specific Conformal Coverage. Akram Difallah, Abdelhafid Dakhia, and Rachida Saouli}\end{center}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\input{supp_tripod}\endgroup
+
+\end{document}

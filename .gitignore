@@ -137,3 +137,37 @@ mimic4ed-benchmark-main/m2_hybrid_grud_guide*_text.txt
 
 # Generated paper assets are created locally by src/generate_*.py (removed from the repository on GitHub on 2026-10-04)
 mimic4ed-benchmark-main/paper_assets/
+
+# ---- MC-MED (credentialed PhysioNet data; external validation of M2) ----
+# Patient-level files never enter git. Explicit and anchored so that this does not depend on the generic rules above.
+/data/
+/data/mcmed/
+mc-med*/
+mcmed*/
+*.csv.gz
+*.csv.zip
+
+# ---- Added 2026-11-19: internal scratch and governance files, LaTeX build artifacts, raw data and weights ----
+# Before/after proposals written for the author's approval, governance records, and the evidence files derived from MC-MED
+*_PROPOSED_8P.md
+CLAUDE.md
+GATES.md
+ph3_*.json
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+# Raw data and model weights (also covered above; repeated so that this block stands alone)
+*.parquet
+*.pt
+*.pth
+*.ckpt
+
+# ---- Local AI-generated critiques (kept untracked, author request 2026-11-20) ----
+DEEP-reviewm2.md
+DEEP-reviewm2_2.md

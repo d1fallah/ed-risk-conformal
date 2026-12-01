@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\caption{Construction of the external-evaluation cohorts and outcome. MIMIC-IV-ED and MC-MED, retrospective single-center proxies.}
+\label{tab:ext-cohort}
+\begin{tabular}{lr}
+\toprule
+Step & Count \\
+\midrule
+\multicolumn{2}{l}{\emph{MC-MED}} \\
+Adult visits & 118,385 \\
+Excluded: arrival or departure time missing & 232 \\
+Excluded: departure not after the landmark & 6,672 \\
+Still in the ED two hours after arrival & 111,481 \\
+Excluded: triage acuity missing & 439 \\
+Excluded: sex unknown or missing & 32 \\
+Excluded: ICU disposition without an admission time & 4 \\
+Excluded: ICU admission time at or before the landmark & 611 \\
+Eligible visits & 110,395 \\
+Events of the external outcome & 2,016 \\
+Events with the ED departure as event time (sensitivity analysis) & 2,615 \\
+\midrule
+\multicolumn{2}{l}{\emph{MIMIC-IV-ED, test period}} \\
+Stays eligible at the landmark (test period) & 78,492 \\
+Events, direct ICU rule (first care unit after the ED is an intensive or coronary care unit) & 3,434 \\
+Events, ICU stay beginning within one hour of ED departure (fallback rule) & 4,151 \\
+Events, benchmark rule (first ICU stay within 12\,h of departure, in the same window) & 4,911 \\
+Events of the primary outcome (ICU admission or death) & 6,088 \\
+\bottomrule
+\end{tabular}
+\end{table}

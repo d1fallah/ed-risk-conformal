@@ -1,0 +1,269 @@
+{
+  "n_stays": 343153,
+  "documented_ed_coverage": [
+    2011,
+    2019
+  ],
+  "linkage": {
+    "patients_found_share": 1.0,
+    "stays_with_hadm_id": 171045,
+    "stays_with_hadm_id_share": 0.4984511282139454,
+    "admission_found_share": 1.0,
+    "admission_same_subject_share": 1.0,
+    "admissions_with_edregtime": 171045,
+    "edregtime_equals_intime_share": 0.9972463386828028,
+    "edregtime_within_1h_share": 0.9972463386828028,
+    "edregtime_gap_minutes_q50_q99": [
+      0.0,
+      0.0
+    ]
+  },
+  "by_assigned_year": {
+    "2008": {
+      "stays": 1,
+      "implied_real_year_range": [
+        2008,
+        2010
+      ],
+      "anchor_year_group": {
+        "2008 - 2010": 1
+      },
+      "offset_counts": {
+        "0": 1
+      }
+    },
+    "2009": {
+      "stays": 1154,
+      "implied_real_year_range": [
+        2009,
+        2011
+      ],
+      "anchor_year_group": {
+        "2008 - 2010": 1154
+      },
+      "offset_counts": {
+        "1": 1154
+      }
+    },
+    "2010": {
+      "stays": 5166,
+      "implied_real_year_range": [
+        2010,
+        2012
+      ],
+      "anchor_year_group": {
+        "2008 - 2010": 5166
+      },
+      "offset_counts": {
+        "2": 5166
+      }
+    },
+    "2011": {
+      "stays": 56133,
+      "implied_real_year_range": [
+        2011,
+        2013
+      ],
+      "anchor_year_group": {
+        "2011 - 2013": 46424,
+        "2008 - 2010": 9709
+      },
+      "offset_counts": {
+        "0": 46424,
+        "3": 9709
+      }
+    },
+    "2012": {
+      "stays": 28510,
+      "implied_real_year_range": [
+        2012,
+        2014
+      ],
+      "anchor_year_group": {
+        "2008 - 2010": 15942,
+        "2011 - 2013": 12568
+      },
+      "offset_counts": {
+        "1": 12568,
+        "4": 15942
+      }
+    },
+    "2013": {
+      "stays": 25732,
+      "implied_real_year_range": [
+        2013,
+        2015
+      ],
+      "anchor_year_group": {
+        "2008 - 2010": 15786,
+        "2011 - 2013": 9946
+      },
+      "offset_counts": {
+        "2": 9946,
+        "5": 15786
+      }
+    },
+    "2014": {
+      "stays": 87398,
+      "implied_real_year_range": [
+        2014,
+        2016
+      ],
+      "anchor_year_group": {
+        "2014 - 2016": 64235,
+        "2008 - 2010": 14527,
+        "2011 - 2013": 8636
+      },
+      "offset_counts": {
+        "0": 64235,
+        "3": 8636,
+        "6": 14527
+      }
+    },
+    "2015": {
+      "stays": 33047,
+      "implied_real_year_range": [
+        2015,
+        2017
+      ],
+      "anchor_year_group": {
+        "2008 - 2010": 13229,
+        "2014 - 2016": 11960,
+        "2011 - 2013": 7858
+      },
+      "offset_counts": {
+        "1": 11960,
+        "4": 7858,
+        "7": 13229
+      }
+    },
+    "2016": {
+      "stays": 27520,
+      "implied_real_year_range": [
+        2016,
+        2018
+      ],
+      "anchor_year_group": {
+        "2008 - 2010": 12292,
+        "2014 - 2016": 8363,
+        "2011 - 2013": 6865
+      },
+      "offset_counts": {
+        "2": 8363,
+        "5": 6865,
+        "8": 12292
+      }
+    },
+    "2017": {
+      "stays": 64243,
+      "implied_real_year_range": [
+        2017,
+        2019
+      ],
+      "anchor_year_group": {
+        "2017 - 2019": 61244,
+        "2008 - 2010": 1676,
+        "2011 - 2013": 772,
+        "2014 - 2016": 551
+      },
+      "offset_counts": {
+        "0": 61244,
+        "3": 551,
+        "6": 772,
+        "9": 1676
+      }
+    },
+    "2018": {
+      "stays": 9570,
+      "implied_real_year_range": [
+        2018,
+        2020
+      ],
+      "anchor_year_group": {
+        "2017 - 2019": 7065,
+        "2008 - 2010": 1359,
+        "2011 - 2013": 698,
+        "2014 - 2016": 448
+      },
+      "offset_counts": {
+        "1": 7065,
+        "4": 448,
+        "7": 698,
+        "10": 1359
+      }
+    },
+    "2019": {
+      "stays": 3987,
+      "implied_real_year_range": [
+        2019,
+        2021
+      ],
+      "anchor_year_group": {
+        "2017 - 2019": 2440,
+        "2008 - 2010": 821,
+        "2011 - 2013": 497,
+        "2014 - 2016": 229
+      },
+      "offset_counts": {
+        "2": 2440,
+        "5": 229,
+        "8": 497,
+        "11": 821
+      }
+    },
+    "2020": {
+      "stays": 692,
+      "implied_real_year_range": [
+        2020,
+        2022
+      ],
+      "anchor_year_group": {
+        "2017 - 2019": 346,
+        "2008 - 2010": 171,
+        "2011 - 2013": 129,
+        "2014 - 2016": 46
+      },
+      "offset_counts": {
+        "3": 346,
+        "6": 46,
+        "9": 129,
+        "12": 171
+      }
+    }
+  },
+  "max_error_years": 2,
+  "stays_assigned_before_doc_first": 6321,
+  "stays_assigned_before_doc_first_but_range_reaches_it": 6320,
+  "stays_assigned_after_doc_last": 692,
+  "stays_whose_whole_range_is_after_doc_last": 692,
+  "stays_whose_whole_range_is_before_doc_first": 1,
+  "after_doc_last_detail": {
+    "anchor_year_group": {
+      "2017 - 2019": 346,
+      "2008 - 2010": 171,
+      "2011 - 2013": 129,
+      "2014 - 2016": 46
+    },
+    "offset_counts": {
+      "3": 346,
+      "6": 46,
+      "9": 129,
+      "12": 171
+    },
+    "split_role": {
+      "test": 692
+    }
+  },
+  "period_assigned_year_range": {
+    "train": [
+      2008,
+      2016
+    ],
+    "test": [
+      2017,
+      2020
+    ]
+  },
+  "train_stays_whose_range_reaches_first_test_year": 60567,
+  "train_stays_whose_range_reaches_first_test_year_share": 0.22884746902641492
+}

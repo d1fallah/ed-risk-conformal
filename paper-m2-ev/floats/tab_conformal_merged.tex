@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.4pt}
+\caption{Conformal Prediction Performance Across Evaluation Settings}
+\label{tab:conformal}
+\begin{tabular}{lccccccccc}
+\toprule
+Method & Coverage & \shortstack{Class-1\\coverage} & \shortstack{Set\\size} & \shortstack{$\{1\}$\\rate} & PPV & Sens. & \shortstack{False alarms\\per 100} & \shortstack{Abstention,\\class 1} & \shortstack{Plain\\PPV} \\
+\midrule
+\multicolumn{10}{l}{\emph{A. Primary outcome, MIMIC-IV-ED test}} \\
+Static LAC (marginal) & 0.892\,$\pm$\,0.002 & 0.065\,$\pm$\,0.017 & 0.93 & 0.6\% & 0.898 & 0.065 & 0.1 & 46.5\% & 0.898 \\
+ECI sets (marginal) & 0.901\,$\pm$\,0.001 & 0.098\,$\pm$\,0.018 & 0.94 & 0.9\% & 0.867 & 0.098 & 0.1 & 37.7\% & -- \\
+Static Mondrian-LAC & 0.906\,$\pm$\,0.003 & 0.893\,$\pm$\,0.006 & 1.19 & 14.0\% & 0.386 & 0.695 & 8.6 & 19.9\% & 0.386 \\
+Mondrian-ECI & 0.900\,$\pm$\,0.001 & 0.899\,$\pm$\,0.001 & 1.28 & 14.7\% & 0.372 & 0.704 & 9.2 & 19.6\% & 0.379 \\
+Periodic recalibration (Mondrian), $W = 10$k & 0.900\,$\pm$\,0.000 & 0.900\,$\pm$\,0.001 & 1.20 & 14.7\% & 0.375 & 0.708 & 9.2 & 19.2\% & 0.376 \\
+\midrule
+\multicolumn{10}{l}{\emph{B. External outcome (direct ICU admission)}} \\
+MIMIC-IV-ED: Static LAC & 0.904\,$\pm$\,0.000 & 0.063\,$\pm$\,0.014 & 0.92 & 0.3\% & 0.839 & 0.063 & 0.1 & 56.5\% & 0.839 \\
+MIMIC-IV-ED: Static Mondrian-LAC & 0.908\,$\pm$\,0.002 & 0.900\,$\pm$\,0.004 & 1.19 & 12.0\% & 0.267 & 0.721 & 8.8 & 17.9\% & 0.267 \\
+MC-MED static: Static LAC & 0.859\,$\pm$\,0.005 & 0.078\,$\pm$\,0.009 & 0.87 & 0.3\% & 0.515 & 0.078 & 0.1 & 61.1\% & 0.513 \\
+MC-MED static: Static Mondrian-LAC & 0.815\,$\pm$\,0.007 & 0.918\,$\pm$\,0.002 & 1.29 & 19.7\% & 0.070 & 0.757 & 18.3 & 16.1\% & 0.070 \\
+MC-MED local: Static LAC & 0.900\,$\pm$\,0.001 & 0.141\,$\pm$\,0.020 & 0.91 & 0.6\% & 0.434 & 0.141 & 0.3 & 47.7\% & 0.431 \\
+MC-MED local: Static Mondrian-LAC & 0.900\,$\pm$\,0.002 & 0.895\,$\pm$\,0.011 & 1.32 & 11.0\% & 0.107 & 0.645 & 9.8 & 25.0\% & 0.108 \\
+MC-MED online: ECI (marginal sets) & 0.899\,$\pm$\,0.001 & 0.142\,$\pm$\,0.009 & 0.91 & 0.7\% & 0.400 & 0.142 & 0.4 & 47.4\% & 0.428 \\
+MC-MED online: Mondrian-ECI & 0.898\,$\pm$\,0.001 & 0.898\,$\pm$\,0.002 & 1.38 & 11.2\% & 0.105 & 0.644 & 10.0 & 25.4\% & 0.107 \\
+MC-MED online: Periodic recal. (Mondrian) & 0.896\,$\pm$\,0.000 & 0.912\,$\pm$\,0.002 & 1.36 & 11.4\% & 0.104 & 0.652 & 10.2 & 26.0\% & 0.104 \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}{\footnotesize\raggedright\emph{Note.} Conformal sets for Hybrid GRU-D at $\alpha = 0.10$, mean over five seeds ($\pm$ SD for the two coverage columns). A: primary model and outcome. B: refitted no-count model, external outcome (MC-MED static: calibrated on MIMIC-IV-ED; local: recalibrated on a random fifth of MC-MED patients; online: after the change of site). Plain PPV: plain threshold at the same sensitivity (panel A: mean over five seeds; -- not computed for marginal ECI sets). MIMIC-IV-ED and MC-MED, retrospective single-center proxies.\par}
+\end{table*}

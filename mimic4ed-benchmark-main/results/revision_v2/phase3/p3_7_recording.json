@@ -1,0 +1,44 @@
+{
+  "mimic_test": {
+    "n": 77449,
+    "share_no_ed_rows_by_2h": 0.0008005267982801585,
+    "median_ed_rows": 1.0,
+    "share_first_ed_row_repeats_triage": 0.9577399320843394,
+    "share_first_row_comparable": 0.9616392722953169,
+    "share_first_row_repeats_triage_among_comparable": 0.9959451113080373,
+    "share_with_a_non_copy_ed_measurement_by_2h": 0.3407145347260778,
+    "age_median": 51.0,
+    "age_q25": 30.0,
+    "age_q75": 68.0,
+    "female_share": 0.5254941961807125,
+    "esi_share": {
+      "1": 0.05031698278867384,
+      "2": 0.3755374504512647,
+      "3": 0.5172565171919585,
+      "4": 0.05563661248047102,
+      "5": 0.0012524370876318609
+    },
+    "esi_1_or_2_share": 0.42585443323993855
+  },
+  "mcmed": {
+    "n": 110395,
+    "share_no_ed_rows_by_2h": 0.14010598306082703,
+    "median_ed_rows": 2.0,
+    "share_first_ed_row_repeats_triage": 0.7104669595543276,
+    "share_first_row_comparable": 0.7246795597626704,
+    "share_first_row_repeats_triage_among_comparable": 0.9803877451531856,
+    "share_with_a_non_copy_ed_measurement_by_2h": 0.6576837719099596,
+    "age_median": 54.0,
+    "age_q25": 36.0,
+    "age_q75": 70.0,
+    "female_share": 0.5470899950178904,
+    "esi_share": {
+      "1": 0.006875311381856063,
+      "2": 0.24555459939308846,
+      "3": 0.677467276597672,
+      "4": 0.06680556184609811,
+      "5": 0.0032972507812853843
+    },
+    "esi_1_or_2_share": 0.25242991077494453
+  }
+}

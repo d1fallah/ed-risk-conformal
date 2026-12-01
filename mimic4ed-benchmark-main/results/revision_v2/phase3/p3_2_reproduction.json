@@ -1,0 +1,113 @@
+{
+  "tolerances": {
+    "logreg_dp": 1e-06,
+    "trees_dp": 0.0001,
+    "trees_auroc": 0.0001,
+    "grud_dp": 1e-05
+  },
+  "hardware_and_versions": {
+    "machine": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.9.0",
+    "xgboost": "3.4.0",
+    "torch": "2.13.0+cu130",
+    "cuda": "13.0",
+    "device_used_for_grud": "cuda"
+  },
+  "checks": {
+    "logreg": {
+      "C": 10.0,
+      "max_abs_dp": 0.0,
+      "auroc_refit": 0.8956406257021395,
+      "auroc_stored": 0.8956406257021395,
+      "pass": true
+    },
+    "trees": {
+      "config": {
+        "max_depth": 4,
+        "learning_rate": 0.05
+      },
+      "per_seed": {
+        "42": {
+          "max_abs_dp": 0.0,
+          "abs_dauroc": 0.0,
+          "best_iteration_refit": 699,
+          "best_iteration_stored": 699,
+          "pass": true
+        },
+        "123": {
+          "max_abs_dp": 0.0,
+          "abs_dauroc": 0.0,
+          "best_iteration_refit": 600,
+          "best_iteration_stored": 600,
+          "pass": true
+        },
+        "7": {
+          "max_abs_dp": 0.0,
+          "abs_dauroc": 0.0,
+          "best_iteration_refit": 431,
+          "best_iteration_stored": 431,
+          "pass": true
+        },
+        "456": {
+          "max_abs_dp": 0.0,
+          "abs_dauroc": 0.0,
+          "best_iteration_refit": 429,
+          "best_iteration_stored": 429,
+          "pass": true
+        },
+        "789": {
+          "max_abs_dp": 0.0,
+          "abs_dauroc": 0.0,
+          "best_iteration_refit": 488,
+          "best_iteration_stored": 488,
+          "pass": true
+        }
+      }
+    },
+    "hybrid_e2e": {
+      "config": {
+        "hidden": 64,
+        "lr": 0.003
+      },
+      "per_seed": {
+        "42": {
+          "max_abs_dp": 0.0,
+          "auroc_rebuilt": 0.9019418462734398,
+          "auroc_stored": 0.9019418462734398,
+          "pass": true
+        },
+        "123": {
+          "max_abs_dp": 0.0,
+          "auroc_rebuilt": 0.9010488529158298,
+          "auroc_stored": 0.9010488529158298,
+          "pass": true
+        },
+        "7": {
+          "max_abs_dp": 0.0,
+          "auroc_rebuilt": 0.9014203380618504,
+          "auroc_stored": 0.9014203380618504,
+          "pass": true
+        },
+        "456": {
+          "max_abs_dp": 0.0,
+          "auroc_rebuilt": 0.9021578579812892,
+          "auroc_stored": 0.9021578579812892,
+          "pass": true
+        },
+        "789": {
+          "max_abs_dp": 0.0,
+          "auroc_rebuilt": 0.9012214930426521,
+          "auroc_stored": 0.9012214930426521,
+          "pass": true
+        }
+      }
+    }
+  },
+  "all_pass": true,
+  "seconds": 85.6
+}

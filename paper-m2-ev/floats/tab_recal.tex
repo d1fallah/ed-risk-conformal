@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Intercept recalibration of the overprediction at MC-MED\posthoc{}. The intercept was fitted on a random 20\% of MC-MED patients (slope fixed at 1) and evaluated on the other 80\%; mean over five seeds, each with its own split (logistic regression: one seed). Pred.: mean predicted risk; Obs.: observed rate; O/E: observed divided by predicted; Slope and Int.: slope and intercept of the logistic recalibration. The last column gives O/E on the MIMIC-IV-ED test period before recalibration. Direct ED-to-ICU admission; MC-MED, retrospective single-center proxy.}
+\label{tab:recal}
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+ & \multicolumn{5}{c}{Before} & \multicolumn{5}{c}{After} & MIMIC \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Model & Pred. & Obs. & O/E & Slope & Int. & Pred. & Obs. & O/E & Slope & Int. & O/E \\
+\midrule
+Logistic regression & 5.7\% & 1.8\% & 0.32 & 0.91 & \ensuremath{-}1.56 & 1.9\% & 1.8\% & 0.98 & 0.91 & \ensuremath{-}0.30 & 0.81 \\
+Timing-aware trees & 7.2\% & 1.8\% & 0.25 & 0.85 & \ensuremath{-}1.97 & 1.8\% & 1.8\% & 1.02 & 0.85 & \ensuremath{-}0.38 & 0.81 \\
+Hybrid GRU-D & 9.2\% & 1.8\% & 0.20 & 1.00 & \ensuremath{-}2.02 & 1.8\% & 1.8\% & 1.01 & 1.00 & 0.02 & 0.74 \\
+\bottomrule
+\end{tabular}
+\end{table*}

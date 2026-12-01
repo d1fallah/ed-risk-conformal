@@ -1,0 +1,293 @@
+{
+  "n_fc_stays": 11099,
+  "n_fc_patients": 7380,
+  "draws": 20,
+  "events_in_reduced_calibration": {
+    "mean": 486.5,
+    "std": 9.005846054530066
+  },
+  "per_seed": {
+    "42": {
+      "static_lac": {
+        "full_calibration": {
+          "coverage": 0.8928043622279977,
+          "coverage_class1": 0.05863994743758213,
+          "set_size": 0.9303623299189726
+        },
+        "one_stay_per_patient": {
+          "coverage": {
+            "mean": 0.8864266422055751,
+            "std": 0.0007814780927505231
+          },
+          "coverage_class1": {
+            "mean": 0.04845597897503284,
+            "std": 0.0012093922134389337
+          },
+          "set_size": {
+            "mean": 0.9217926667685878,
+            "std": 0.0010443103009407
+          }
+        }
+      },
+      "static_mondrian_lac": {
+        "full_calibration": {
+          "coverage": 0.9097105437496815,
+          "coverage_class1": 0.8878120893561103,
+          "set_size": 1.1853692096009785
+        },
+        "one_stay_per_patient": {
+          "coverage": {
+            "mean": 0.9026072720786831,
+            "std": 0.0007578598298440726
+          },
+          "coverage_class1": {
+            "mean": 0.9055026281208935,
+            "std": 0.007933576406339357
+          },
+          "set_size": {
+            "mean": 1.2046062019059265,
+            "std": 0.014439778433500592
+          }
+        }
+      }
+    },
+    "123": {
+      "static_lac": {
+        "full_calibration": {
+          "coverage": 0.8944733221219997,
+          "coverage_class1": 0.09083442838370565,
+          "set_size": 0.9318401875350354
+        },
+        "one_stay_per_patient": {
+          "coverage": {
+            "mean": 0.8865260153901036,
+            "std": 0.0013402940604182233
+          },
+          "coverage_class1": {
+            "mean": 0.07436760840998688,
+            "std": 0.0030534493959209273
+          },
+          "set_size": {
+            "mean": 0.9211295418641392,
+            "std": 0.0017227374189012082
+          }
+        }
+      },
+      "static_mondrian_lac": {
+        "full_calibration": {
+          "coverage": 0.9072134739846099,
+          "coverage_class1": 0.8953679369250985,
+          "set_size": 1.1944274575752942
+        },
+        "one_stay_per_patient": {
+          "coverage": {
+            "mean": 0.9003949447077408,
+            "std": 0.0014418968085682608
+          },
+          "coverage_class1": {
+            "mean": 0.900911629434954,
+            "std": 0.004506539134771369
+          },
+          "set_size": {
+            "mean": 1.1969086021505375,
+            "std": 0.00779623759096374
+          }
+        }
+      }
+    },
+    "7": {
+      "static_lac": {
+        "full_calibration": {
+          "coverage": 0.8903327727666513,
+          "coverage_class1": 0.05371222076215506,
+          "set_size": 0.9273046934719462
+        },
+        "one_stay_per_patient": {
+          "coverage": {
+            "mean": 0.8837435662233094,
+            "std": 0.0009887643528604733
+          },
+          "coverage_class1": {
+            "mean": 0.04429204993429699,
+            "std": 0.00190609924800939
+          },
+          "set_size": {
+            "mean": 0.9182859399684042,
+            "std": 0.0012748256044810887
+          }
+        }
+      },
+      "static_mondrian_lac": {
+        "full_calibration": {
+          "coverage": 0.9032385466034755,
+          "coverage_class1": 0.8907687253613666,
+          "set_size": 1.182438974672578
+        },
+        "one_stay_per_patient": {
+          "coverage": {
+            "mean": 0.8984316873057127,
+            "std": 0.0010329005470800705
+          },
+          "coverage_class1": {
+            "mean": 0.9053055190538764,
+            "std": 0.006522907244305134
+          },
+          "set_size": {
+            "mean": 1.196627681801967,
+            "std": 0.010965600969875198
+          }
+        }
+      }
+    },
+    "456": {
+      "static_lac": {
+        "full_calibration": {
+          "coverage": 0.8903455129185139,
+          "coverage_class1": 0.04862023653088042,
+          "set_size": 0.9267186464862661
+        },
+        "one_stay_per_patient": {
+          "coverage": {
+            "mean": 0.8847200988635786,
+            "std": 0.0011589777803470542
+          },
+          "coverage_class1": {
+            "mean": 0.038805847568988174,
+            "std": 0.0015563463293692926
+          },
+          "set_size": {
+            "mean": 0.9193013300718545,
+            "std": 0.0015381137437635818
+          }
+        }
+      },
+      "static_mondrian_lac": {
+        "full_calibration": {
+          "coverage": 0.905608214849921,
+          "coverage_class1": 0.8886333771353482,
+          "set_size": 1.1808464556897518
+        },
+        "one_stay_per_patient": {
+          "coverage": {
+            "mean": 0.8995050451001376,
+            "std": 0.001108423848105032
+          },
+          "coverage_class1": {
+            "mean": 0.8973061760840999,
+            "std": 0.006773896241345855
+          },
+          "set_size": {
+            "mean": 1.1884160169189215,
+            "std": 0.010803331121055595
+          }
+        }
+      }
+    },
+    "789": {
+      "static_lac": {
+        "full_calibration": {
+          "coverage": 0.8927151811649595,
+          "coverage_class1": 0.07506570302233903,
+          "set_size": 0.9297380624777047
+        },
+        "one_stay_per_patient": {
+          "coverage": {
+            "mean": 0.8851564490648729,
+            "std": 0.0009142788285725475
+          },
+          "coverage_class1": {
+            "mean": 0.061284494086727995,
+            "std": 0.0018938607141107695
+          },
+          "set_size": {
+            "mean": 0.9193656678387606,
+            "std": 0.001207330576739777
+          }
+        }
+      },
+      "static_mondrian_lac": {
+        "full_calibration": {
+          "coverage": 0.9043724201192478,
+          "coverage_class1": 0.9029237844940867,
+          "set_size": 1.204148193446466
+        },
+        "one_stay_per_patient": {
+          "coverage": {
+            "mean": 0.8984151251082911,
+            "std": 0.00084136191150085
+          },
+          "coverage_class1": {
+            "mean": 0.9079254270696453,
+            "std": 0.005995898159106706
+          },
+          "set_size": {
+            "mean": 1.2037220353666616,
+            "std": 0.010367792459758744
+          }
+        }
+      }
+    }
+  },
+  "summary_over_seeds": {
+    "static_lac": {
+      "full_calibration": {
+        "coverage": {
+          "mean": 0.8921342302400245,
+          "std": 0.0017820416925154999
+        },
+        "coverage_class1": {
+          "mean": 0.06537450722733247,
+          "std": 0.017350761286997363
+        },
+        "set_size": {
+          "mean": 0.929192783977985,
+          "std": 0.0021424375154915866
+        }
+      },
+      "one_stay_per_patient": {
+        "coverage": {
+          "mean": 0.8853145543494879,
+          "std": 0.0011780020745876109
+        },
+        "coverage_class1": {
+          "mean": 0.05344119579500658,
+          "std": 0.014336882048102679
+        },
+        "set_size": {
+          "mean": 0.9199750293023493,
+          "std": 0.0014417801530163914
+        }
+      }
+    },
+    "static_mondrian_lac": {
+      "full_calibration": {
+        "coverage": {
+          "mean": 0.9060286398613873,
+          "std": 0.0025330164603962315
+        },
+        "coverage_class1": {
+          "mean": 0.8931011826544021,
+          "std": 0.006224906282881977
+        },
+        "set_size": {
+          "mean": 1.1894460581970137,
+          "std": 0.00975500125493889
+        }
+      },
+      "one_stay_per_patient": {
+        "coverage": {
+          "mean": 0.899870814860113,
+          "std": 0.0017383051008773333
+        },
+        "coverage_class1": {
+          "mean": 0.9033902759526937,
+          "std": 0.004238447334922308
+        },
+        "set_size": {
+          "mean": 1.1980561076288028,
+          "std": 0.006543985601871493
+        }
+      }
+    }
+  }
+}

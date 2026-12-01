@@ -119,8 +119,8 @@ def table_lag_drift():
     rows = []
     for L in ("60", "240", "1000"):
         b = f"/runs/*/lag/{L}"
-        rows.append(" & ".join([L, ev.reduce("mean", CF, b + "/eci_interval/coverage", fmt=".3f"), ev.reduce("mean", CF, b + "/eci_interval/width", fmt=".3f"),
-                                ev.reduce("mean", CF, b + "/recal_w10k_interval/coverage", fmt=".3f"), ev.reduce("mean", CF, b + "/recal_w10k_interval/width", fmt=".3f"),
+        rows.append(" & ".join([L, ev.reduce("mean", CF, b + "/eci_interval/coverage", fmt=".3f"),
+                                ev.reduce("mean", CF, b + "/recal_w10k_interval/coverage", fmt=".3f"),
                                 ev.reduce("mean", CF, b + "/mondrian_eci/coverage_class1", fmt=".3f"), ev.reduce("mean", CF, b + "/mondrian_eci/mean_set_size", fmt=".2f"),
                                 ev.reduce("mean", CF, b + "/mondrian_recal_w10k/coverage_class1", fmt=".3f")]) + " \\\\")
     d = []
@@ -130,9 +130,9 @@ def table_lag_drift():
             b = f"/runs/*/drift/{sc}/{m}"
             cells += [ev.reduce("mean", CF, b + "/cov_pre", fmt=".3f"), ev.reduce("mean", CF, b + "/cov_post", fmt=".3f")]
         d.append(" & ".join([label] + cells) + " \\\\")
-    tex = ("\\begin{table*}[t]\n\\centering\n\\caption{Robustness of the primary model's calibration (test period, mean over five seeds). Left: labels delayed by $L_d$ arrivals; coverage and width of the score "
-           "intervals, and class-1 coverage of the Mondrian sets. Right: coverage before and after an imposed drift at the stream midpoint (a stress test on real predictions, not a finding about the hospital).}\n"
-           "\\label{tab:lag-drift}\n\\begin{tabular}{lccccccc}\n\\toprule\n$L_d$ & ECI cov. & ECI width & Recal. cov. & Recal. width & Mond.-ECI class-1 cov. & Mond.-ECI size & Mond.-recal. class-1 cov. \\\\\n\\midrule\n"
+    tex = ("\\begin{table*}[t]\n\\centering\n\\caption{Robustness of the primary model's calibration (test period, mean over five seeds). Left: labels delayed by $L_d$ arrivals; marginal coverage of the "
+           "ECI and recalibrated sets, and the class-1 coverage and mean size of the Mondrian sets. Right: coverage before and after an imposed drift at the stream midpoint (a stress test on real predictions, not a finding about the hospital).}\n"
+           "\\label{tab:lag-drift}\n\\begin{tabular}{lccccc}\n\\toprule\n$L_d$ & ECI cov. & Recal. cov. & Mond.-ECI class-1 cov. & Mond.-ECI size & Mond.-recal. class-1 cov. \\\\\n\\midrule\n"
            + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n\n\\medskip\n\\begin{tabular}{lcccccc}\n\\toprule\n & \\multicolumn{2}{c}{Static} & \\multicolumn{2}{c}{Recalibration $W=10$k} & \\multicolumn{2}{c}{ECI} \\\\\n"
            "Drift & before & after & before & after & before & after \\\\\n\\midrule\n" + "\n".join(d) + "\n\\bottomrule\n\\end{tabular}\n\\end{table*}\n")
     write("tab_lag_drift", tex, ev)
@@ -466,8 +466,8 @@ def table_search():
             ("Q3_conformal_class_conditional_clinical", "Q3", "Class-conditional or Mondrian conformal prediction in clinical data"),
             ("Q4_online_conformal_clinical", "Q4", "Adaptive or online conformal prediction under shift in clinical data"),
             ("Q5_conformal_delayed_feedback", "Q5", "Conformal prediction with delayed feedback or labels"),
-            ("Q6_monitoring_pattern_leakage_clinical_prediction", "Q6", "Informative presence, monitoring frequency, or label leakage in clinical prediction (all settings; added after review)"),
-            ("Q7_ed_prediction_time_landmark", "Q7", "ED prediction models with a stated prediction time or restricted early inputs (added after review)")]
+            ("Q6_monitoring_pattern_leakage_clinical_prediction", "Q6", "Informative presence, monitoring frequency, or label leakage in clinical prediction (all settings)\posthoc{}"),
+            ("Q7_ed_prediction_time_landmark", "Q7", "ED prediction models with a stated prediction time or restricted early inputs\posthoc{}")]
     rows = []
     for k, qid, label in spec:
         b = f"/queries/{k}"

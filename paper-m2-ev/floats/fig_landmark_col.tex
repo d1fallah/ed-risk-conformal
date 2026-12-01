@@ -1,0 +1,23 @@
+% Landmark design, one-column version: what each model may see at the landmark L and what it must predict, on one emergency-department timeline.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={rectangle, rounded corners=1.5pt, draw=#1!65!black, fill=#1!12, line width=0.5pt, align=center, font=\scriptsize, inner sep=2.5pt, minimum height=0.9cm},
+  ev/.style={font=\scriptsize, align=center, inner sep=1pt},
+]
+% timeline
+\draw[-{Stealth[length=1.8mm]}, thick] (0,0) -- (8.35,0);
+\node[ev, anchor=south east] at (8.35,0.06) {time};
+\foreach \x/\l in {0.3/{arrival}, 3.0/{landmark\\$L = 2$\,h}, 6.0/{$L+24$\,h}, 7.7/{ED\\departure}}
+  \draw[thick] (\x,0.08) -- (\x,-0.08) node[below=1pt, ev] {\l};
+% the landmark
+\draw[densely dashed, black!55] (3.0,-0.08) -- (3.0,2.1);
+% what the model sees, and the outcome window
+\node[box=teal, anchor=south west, text width=2.45cm] (inp) at (0.32,0.3) {known at $L$: triage, ED vital signs charted by $L$, static profile};
+\node[box=orange, anchor=south west, text width=2.75cm] (out) at (3.06,0.3) {outcome $Y_L$: ICU admission or death in $(L, L+24\,\mathrm{h}]$};
+% what it may not see
+\node[box=gray, anchor=south west, text width=4.45cm, minimum height=0.7cm] at (3.06,1.35) {not available at $L$: later vital signs, later measurement counts, ED length of stay, disposition};
+\end{tikzpicture}
+\caption{Landmark design: $L$ is two hours after arrival; a prediction at $L$ uses only what is recorded by $L$ and is scored against $Y_L$ in the next 24\,h. MIMIC-IV-ED, retrospective single-center proxy.}
+\label{fig:landmark}
+\end{figure}

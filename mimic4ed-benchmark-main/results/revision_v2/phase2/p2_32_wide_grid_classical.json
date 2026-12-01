@@ -1,0 +1,259 @@
+{
+  "budget": "TUNING_BUDGET_WIDE.md",
+  "started": "2026-10-08 18:58:03",
+  "logreg": {
+    "grid": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "tuning_trace": [
+      {
+        "C": 0.001,
+        "val_auroc": 0.8923355363973328
+      },
+      {
+        "C": 0.01,
+        "val_auroc": 0.8938455297665748
+      },
+      {
+        "C": 0.1,
+        "val_auroc": 0.8938474281741298
+      },
+      {
+        "C": 1.0,
+        "val_auroc": 0.8939010012353318
+      },
+      {
+        "C": 10.0,
+        "val_auroc": 0.8939115943494886
+      },
+      {
+        "C": 100.0,
+        "val_auroc": 0.893867247549004
+      }
+    ],
+    "selected": {
+      "C": 10.0,
+      "val_auroc": 0.8939115943494886
+    },
+    "selected_on_grid_edge": false
+  },
+  "xgboost_timing": {
+    "grid": [
+      [
+        3,
+        0.03
+      ],
+      [
+        4,
+        0.03
+      ],
+      [
+        6,
+        0.03
+      ],
+      [
+        8,
+        0.03
+      ],
+      [
+        3,
+        0.05
+      ],
+      [
+        4,
+        0.05
+      ],
+      [
+        6,
+        0.05
+      ],
+      [
+        8,
+        0.05
+      ],
+      [
+        3,
+        0.1
+      ],
+      [
+        4,
+        0.1
+      ],
+      [
+        6,
+        0.1
+      ],
+      [
+        8,
+        0.1
+      ]
+    ],
+    "tuning_trace": [
+      {
+        "max_depth": 3,
+        "learning_rate": 0.03,
+        "reused_from_primary_grid": false,
+        "val_auroc_per_tune_seed": [
+          0.9023546670299459,
+          0.902139710342494,
+          0.9022725609031924
+        ],
+        "val_auroc_mean": 0.9022556460918775
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.03,
+        "reused_from_primary_grid": false,
+        "val_auroc_per_tune_seed": [
+          0.9030859336201296,
+          0.9026891284729847,
+          0.902654520503257
+        ],
+        "val_auroc_mean": 0.9028098608654571
+      },
+      {
+        "max_depth": 6,
+        "learning_rate": 0.03,
+        "reused_from_primary_grid": false,
+        "val_auroc_per_tune_seed": [
+          0.9031083538133542,
+          0.9029822236154004,
+          0.9038224018470138
+        ],
+        "val_auroc_mean": 0.903304326425256
+      },
+      {
+        "max_depth": 8,
+        "learning_rate": 0.03,
+        "reused_from_primary_grid": false,
+        "val_auroc_per_tune_seed": [
+          0.9026231777945242,
+          0.9026071552347602,
+          0.9031483342764625
+        ],
+        "val_auroc_mean": 0.9027928891019156
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "reused_from_primary_grid": false,
+        "val_auroc_per_tune_seed": [
+          0.9020736457595802,
+          0.9028491262617195,
+          0.902548057807573
+        ],
+        "val_auroc_mean": 0.9024902766096242
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "reused_from_primary_grid": true,
+        "val_auroc_per_tune_seed": [
+          0.9032975301262093,
+          0.9028258897532465,
+          0.9031368489107545
+        ],
+        "val_auroc_mean": 0.9030867562634034
+      },
+      {
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "reused_from_primary_grid": true,
+        "val_auroc_per_tune_seed": [
+          0.9036445780113376,
+          0.902752174587886,
+          0.9022532730824337
+        ],
+        "val_auroc_mean": 0.9028833418938857
+      },
+      {
+        "max_depth": 8,
+        "learning_rate": 0.05,
+        "reused_from_primary_grid": false,
+        "val_auroc_per_tune_seed": [
+          0.9018832164977388,
+          0.9019296135783829,
+          0.901430142550664
+        ],
+        "val_auroc_mean": 0.9017476575422619
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.1,
+        "reused_from_primary_grid": false,
+        "val_auroc_per_tune_seed": [
+          0.9022942786856216,
+          0.9020256350325144,
+          0.9026830345847331
+        ],
+        "val_auroc_mean": 0.9023343161009564
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "reused_from_primary_grid": true,
+        "val_auroc_per_tune_seed": [
+          0.9027353357128733,
+          0.9026510274333559,
+          0.9028959979442525
+        ],
+        "val_auroc_mean": 0.9027607870301605
+      },
+      {
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "reused_from_primary_grid": true,
+        "val_auroc_per_tune_seed": [
+          0.9024485053153892,
+          0.9026501351818051,
+          0.902350699358156
+        ],
+        "val_auroc_mean": 0.9024831132851169
+      },
+      {
+        "max_depth": 8,
+        "learning_rate": 0.1,
+        "reused_from_primary_grid": false,
+        "val_auroc_per_tune_seed": [
+          0.8998617731491058,
+          0.8999823030447722,
+          0.900330907624096
+        ],
+        "val_auroc_mean": 0.9000583279393247
+      }
+    ],
+    "selected": {
+      "max_depth": 6,
+      "learning_rate": 0.03
+    },
+    "selected_on_grid_edge": true,
+    "finals": {
+      "42": {
+        "best_iteration": 413,
+        "val_auroc": 0.9031083538133542
+      },
+      "123": {
+        "best_iteration": 329,
+        "val_auroc": 0.9029822236154004
+      },
+      "7": {
+        "best_iteration": 418,
+        "val_auroc": 0.9038224018470138
+      },
+      "456": {
+        "best_iteration": 447,
+        "val_auroc": 0.9033923935517322
+      },
+      "789": {
+        "best_iteration": 404,
+        "val_auroc": 0.9030813394738466
+      }
+    }
+  },
+  "finished": "2026-10-08 19:06:50"
+}

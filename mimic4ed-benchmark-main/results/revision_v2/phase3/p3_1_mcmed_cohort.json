@@ -1,0 +1,141 @@
+{
+  "visits_rows": 118385,
+  "patients": 70545,
+  "exclusions_in_order": {
+    "age_under_18": 0,
+    "arrival_or_departure_missing": 232,
+    "departure_not_after_landmark": 6672,
+    "triage_acuity_missing": 439,
+    "gender_U_or_missing": 32,
+    "icu_disposition_without_admit_time": 4,
+    "icu_admit_time_at_or_before_landmark": 611
+  },
+  "n_present_at_landmark_before_other_exclusions": 111481,
+  "sex_u_or_missing_total_in_file": 36,
+  "acuity_missing_total_in_file": 527,
+  "icu_dispositions_total": 2766,
+  "icu_admit_time_at_or_before_landmark_all_icu": 712,
+  "icu_admit_time_at_or_before_landmark_within_present_at_L": 636,
+  "eligible_visits": 110395,
+  "eligible_patients": 66046,
+  "H_positives": 2016,
+  "H_prevalence": 0.01826169663481136,
+  "icu_dispositions_eligible_with_admit_after_window": 0,
+  "H_departure": {
+    "eligible_visits": 111010,
+    "positives": 2615,
+    "prevalence": 0.02355643635708495
+  },
+  "comparability_H_positives": {
+    "n": 2016,
+    "hours_arrival_to_admit_order": {
+      "0.05": 2.183333333333333,
+      "0.25": 2.9,
+      "0.5": 3.816666666666667,
+      "0.75": 5.216666666666667,
+      "0.95": 7.841666666666667
+    },
+    "esi_share": {
+      "1.0": 0.15376984126984128,
+      "2.0": 0.6334325396825397,
+      "3.0": 0.20734126984126985,
+      "4.0": 0.005456349206349206
+    },
+    "age_quantiles": {
+      "0.05": 27.75,
+      "0.25": 52.75,
+      "0.5": 67.0,
+      "0.75": 79.0,
+      "0.95": 90.0
+    }
+  },
+  "eligible_cohort_esi_share": {
+    "1.0": 0.006875311381856063,
+    "2.0": 0.24555459939308846,
+    "3.0": 0.677467276597672,
+    "4.0": 0.06680556184609811,
+    "5.0": 0.0032972507812853843
+  },
+  "eligible_cohort_age_quantiles": {
+    "0.05": 22.0,
+    "0.25": 36.0,
+    "0.5": 54.0,
+    "0.75": 70.0,
+    "0.95": 87.0
+  },
+  "eligible_cohort_female_share_among_FM": 0.5470899950178904,
+  "calibration_parts": {
+    "42": {
+      "patients": 13209,
+      "visits": 22072,
+      "H_positives": 404,
+      "H_prevalence": 0.018303733236679956,
+      "evaluation_visits": 88323,
+      "evaluation_H_positives": 1612
+    },
+    "123": {
+      "patients": 13209,
+      "visits": 22197,
+      "H_positives": 386,
+      "H_prevalence": 0.0173897373518944,
+      "evaluation_visits": 88198,
+      "evaluation_H_positives": 1630
+    },
+    "7": {
+      "patients": 13209,
+      "visits": 22014,
+      "H_positives": 417,
+      "H_prevalence": 0.018942491142000546,
+      "evaluation_visits": 88381,
+      "evaluation_H_positives": 1599
+    },
+    "456": {
+      "patients": 13209,
+      "visits": 22050,
+      "H_positives": 397,
+      "H_prevalence": 0.01800453514739229,
+      "evaluation_visits": 88345,
+      "evaluation_H_positives": 1619
+    },
+    "789": {
+      "patients": 13209,
+      "visits": 22263,
+      "H_positives": 400,
+      "H_prevalence": 0.01796703049903427,
+      "evaluation_visits": 88132,
+      "evaluation_H_positives": 1616
+    }
+  },
+  "triage_temperature_median_celsius_before_cleaning": 36.7,
+  "chart_rows_within_2h_of_eligible": 1073880,
+  "charted_temperature_median_celsius_after_conversion": 36.72222222222222,
+  "charted_sets_within_2h": {
+    "sets": 292865,
+    "visits_with_a_set": 95460
+  },
+  "tensors": {
+    "rows": 111010,
+    "slots": 8,
+    "max_t_hours": 2.0,
+    "max_t_hours_le_2": true,
+    "triage_slot_all_present": true,
+    "stays_with_zero_ed_rows": 15550,
+    "share_with_zero_ed_rows": 0.1400774704981533,
+    "n_ed_rows_quantiles": {
+      "0.5": 2.0,
+      "0.9": 5.0,
+      "0.99": 7.0
+    },
+    "stays_truncated_more_than_T_ED_sets": 5077,
+    "observed_share_by_vital": {
+      "temperature": 0.806792180884605,
+      "heartrate": 0.782803351049455,
+      "resprate": 0.7869831546707504,
+      "o2sat": 0.7605260787316458,
+      "sbp": 0.851589946851635,
+      "dbp": 0.851589946851635,
+      "pain": 0.6483469957661472
+    }
+  },
+  "seconds": 124.6
+}

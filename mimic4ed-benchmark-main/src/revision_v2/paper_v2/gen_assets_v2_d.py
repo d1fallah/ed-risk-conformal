@@ -9,6 +9,7 @@ import paper_data_v2 as PD  # noqa: E402
 from gen_assets_v2_b import _wrap, write, NL, SD, FLOATS, K, N, H2, TR  # noqa: E402
 
 CH, RC_, AI = "ph2_characteristics.json", "ph2_recording.json", "ph2_arrival_increment.json"
+AN = "ph2_arrival_nested.json"
 E, S, CA = "ph2_cohorts.json", "ph1_shortcuts.json", "ph2_calibration.json"
 
 
@@ -48,7 +49,7 @@ def table_cohort_merged():
     rows.append(two("Primary outcome", ev.get(CH, "/groups/train_period/primary_pct", fmt="pct"), ev.get(CH, "/groups/test/primary_pct", fmt="pct")))
     tex = ("\\begin{table}[t]\n\\centering\n\\caption{Cohort at the 2-hour landmark and characteristics of the eligible stays by period (MIMIC-IV-ED, retrospective single-center proxy). "
            "Eligible stays are in the ED at $L$ and event-free at $L$. Primary outcome: ICU admission or in-hospital death in $(L, L+24\\,\\mathrm{h}]$; secondary outcome: the benchmark composite "
-           "restricted to events after $L$. Training period: the four training-period subsets together. $^a$Among stays with at least three vital signs recorded in both tables.}\n\\label{tab:cohort}\n\\footnotesize\n"
+           "restricted to events after $L$. Training period: the four training-period subsets together. IQR: interquartile range. $^a$Among stays with at least three vital signs recorded in both tables.}\n\\label{tab:cohort}\n\\footnotesize\n"
            "\\begin{tabular}{lrrrr}\n\\toprule\nSubset & Stays & Eligible & Primary events (rate) & Secondary events (rate) \\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n")
     write("tab_cohort_merged", tex, ev)
 
@@ -61,9 +62,13 @@ def table_shortcuts_arrival():
     b = "/baselines/A_only"
     rows.append(" & ".join(["Workflow quantities", ev.get(S, b + "/test_auroc", fmt=".3f"), "[" + ci(ev, S, b + "/test_auroc_ci95") + "]", ev.get(S, b + "/test_auprc", fmt=".3f")]) + NL)
     for k, label in (("Arr", "Arrival information"), ("Arr+duration", "Arrival information and ED duration"), ("Arr+W", "Arrival information and workflow quantities")):
-        rows.append(" & ".join([label, ev.get(AI, f"/models/{k}/auroc", fmt=".3f"), "[" + ci(ev, AI, f"/models/{k}/auroc_ci95") + "]", "--"]) + NL)
+        rows.append(" & ".join([label, ev.get(AI, f"/models/{k}/auroc", fmt=".3f"), "[" + ci(ev, AI, f"/models/{k}/auroc_ci95") + "]", ev.get(AN, f"/models/{k}/auprc", fmt=".3f")]) + NL)
+    rows.append(" & ".join(["Arrival information, workflow quantities, and vital-sign summaries", ev.get(AN, "/models/Arr+W+V/auroc", fmt=".3f"),
+                            "[" + ci(ev, AN, "/models/Arr+W+V/auroc_ci95") + "]", ev.get(AN, "/models/Arr+W+V/auprc", fmt=".3f")]) + NL)
     for k, label in (("Arr+duration minus Arr", "ED duration added to arrival information"), ("Arr+W minus Arr", "Workflow quantities added to arrival information")):
         rows.append(" & ".join([label + " (difference)", ev.get(AI, f"/differences/{k}/delta", fmt="+.3f"), "[" + ci(ev, AI, f"/differences/{k}/ci95", "+.3f") + "]", "--"]) + NL)
+    rows.append(" & ".join(["Vital-sign summaries added to arrival information and workflow quantities (difference)", ev.get(AN, "/differences/Arr+W+V minus Arr+W/delta", fmt="+.3f"),
+                            "[" + ci(ev, AN, "/differences/Arr+W+V minus Arr+W/ci95", "+.3f") + "]", "--"]) + NL)
     rows.append("\\midrule\n\\multicolumn{4}{l}{\\emph{Models that read the last ten vital-sign rows of the whole stay}}" + NL)
     for k, label in (("Static-Only MLP v2", "Static features, neural network"), ("XGBoost-Matched v2", "Trees, whole stay"), ("Hybrid GRU-D v2", "Hybrid GRU-D, whole stay")):
         b = f"/models/{k}"
@@ -71,7 +76,8 @@ def table_shortcuts_arrival():
                                 ev.get(S, b + "/auprc_seed_summary/mean", fmt=".3f")]) + NL)
     tex = _wrap("tab:shortcuts", "Shortcut diagnostic and information at arrival on the end-of-stay task of the original analysis (test period; outcome: death or ICU transfer within 12 h of ED departure). "
                 "Workflow quantities describe how a stay was monitored: ED duration, number of retained measurements, and per-vital measurement counts. Arrival information: the triage vital signs and "
-                "their missingness, age, sex, triage acuity, and comorbidity count. Upper block: patient-cluster bootstrap 95\\% interval (paired for differences). Lower block: standard deviation over five seeds.",
+                "their missingness, age, sex, triage acuity, and comorbidity count. Vital-sign summaries: the mean, minimum, maximum, and last value of each vital sign over the retained ED rows. "
+                "AUPRC: area under the precision--recall curve; CI: confidence interval. Upper block: patient-cluster bootstrap 95\\% interval (paired for differences). Lower block: standard deviation over five seeds.",
                 "lccc", "Inputs & AUROC & Interval & AUPRC", rows)
     write("tab_shortcuts_arrival", tex.replace("\\centering\n", "\\centering\n\\footnotesize\n", 1), ev)
 
@@ -83,23 +89,23 @@ def table_discrimination_cal():
     def block(lm, models, news_key, cal):
         for k, label in models:
             b = f"/landmarks/{lm}/models/{k}"
-            sd = f"{SD}{ev.get(K, b + '/auroc_seed_sd', fmt='.4f')}" if k not in ("logreg",) else ""
+            sd = ev.get(K, b + '/auroc_seed_sd', fmt='.4f') if k not in ("logreg",) else "--"
             sec = ev.get(K, f"/landmarks/{lm}/secondary_outcome/models/{k}/auroc_seed_mean", fmt=".3f")
             sl, ic = ("--", "--") if not cal else (ev.get(CA, f"/calibration/{k}/slope/mean", fmt=".2f"), ev.get(CA, f"/calibration/{k}/intercept/mean", fmt=".2f"))
-            rows.append(f"{label} & {ev.get(K, b + '/auroc_seed_mean', fmt='.3f')}{sd} & [{ev.get(K, b + '/auroc_bootstrap_ci95_of_seed_mean/0', fmt='.3f')}, "
+            rows.append(f"{label} & {ev.get(K, b + '/auroc_seed_mean', fmt='.3f')} & {sd} & [{ev.get(K, b + '/auroc_bootstrap_ci95_of_seed_mean/0', fmt='.3f')}, "
                         f"{ev.get(K, b + '/auroc_bootstrap_ci95_of_seed_mean/1', fmt='.3f')}] & {ev.get(K, b + '/auprc_seed_mean', fmt='.3f')} & {sec} & {sl} & {ic} \\\\")
-        rows.append(f"NEWS2 (five parameters) & {ev.get(N, f'/landmarks/{news_key}/auroc', fmt='.3f')} & [{ev.get(N, f'/landmarks/{news_key}/auroc_ci95/0', fmt='.3f')}, "
+        rows.append(f"NEWS2 (five parameters) & {ev.get(N, f'/landmarks/{news_key}/auroc', fmt='.3f')} & -- & [{ev.get(N, f'/landmarks/{news_key}/auroc_ci95/0', fmt='.3f')}, "
                     f"{ev.get(N, f'/landmarks/{news_key}/auroc_ci95/1', fmt='.3f')}] & -- & -- & -- & -- \\\\")
-    rows.append("\\multicolumn{7}{l}{\\emph{2-hour landmark}} \\\\")
+    rows.append("\\multicolumn{8}{l}{\\emph{2-hour landmark}} \\\\")
     block("h2", H2, "h2", True)
-    rows.append("\\midrule\n\\multicolumn{7}{l}{\\emph{Arrival (triage) landmark}} \\\\")
+    rows.append("\\midrule\n\\multicolumn{8}{l}{\\emph{Arrival (triage) landmark}} \\\\")
     block("triage", TR, "triage", False)
     obs = ev.get(CA, "/calibration/hybrid_e2e/observed_rate", fmt="pct")
     tex = ("\\begin{table*}[t]\n\\centering\n\\caption{Discrimination and calibration on the test period for the primary outcome $Y_L$ (ICU admission or in-hospital death within 24\\,h of the landmark; "
-           "MIMIC-IV-ED, retrospective single-center proxy). AUROC is the mean over five seeds with the standard deviation across seeds; the interval is the patient-cluster "
-           "bootstrap 95\\% interval of the seed-averaged AUROC. Sec.: AUROC for the secondary outcome (benchmark composite after $L$). Slope and Int.: slope and intercept of a logistic regression of the "
+           "MIMIC-IV-ED, retrospective single-center proxy). AUROC is the mean over five seeds; seed SD is its standard deviation across seeds (logistic regression is deterministic and NEWS2 has no seeds); the interval (CI) is the patient-cluster "
+           "bootstrap 95\\% confidence interval of the seed-averaged AUROC. AUPRC: area under the precision--recall curve. Sec.: AUROC for the secondary outcome (benchmark composite after $L$). Slope and Int.: slope and intercept of a logistic regression of the "
            "outcome on the logit of the score (mean over seeds; observed event rate " + obs + "). The primary model is Hybrid GRU-D trained end to end.}\n\\label{tab:discrimination}\n"
-           "\\begin{tabular}{lcccccc}\n\\toprule\nModel & AUROC & 95\\% CI & AUPRC & Sec. & Slope & Int. \\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n\\end{table*}\n")
+           "\\begin{tabular}{lccccccc}\n\\toprule\nModel & AUROC & Seed SD & 95\\% CI & AUPRC & Sec. & Slope & Int. \\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n\\end{table*}\n")
     write("tab_discrimination_cal", tex, ev)
 
 

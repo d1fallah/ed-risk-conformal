@@ -132,6 +132,18 @@
       "source": "results/revision_v2/phase2/p2_23_pr_operating_points.json",
       "sha256": "cd53661726479a70766d0989d36ce59dc274b5a5dfed86be24eed3d3f53655f7"
     },
+    "ph2_pr_five_seeds.json": {
+      "source": "results/revision_v2/phase2/p2_34_pr_five_seeds.json",
+      "sha256": "7768387c623e1ff890c7821c3e61906b7abb9e3abd33a343f62a79a413971b82"
+    },
+    "ph2_confident_years.json": {
+      "source": "results/revision_v2/phase2/p2_34_confident_years.json",
+      "sha256": "7b0d7cad79e670d8d3cf057decfdc5d299ade8aeb27ff817c6e14cf759662bd8"
+    },
+    "ph2_one_stay_per_patient.json": {
+      "source": "results/revision_v2/phase2/p2_34_one_stay_per_patient.json",
+      "sha256": "7e6267b662cad93dfd1aeaace6eaf57c271a5aaa5fbe9d8aec431892d8075c7c"
+    },
     "ph2_intercept_recal.json": {
       "source": "results/revision_v2/phase2/p2_24_intercept_recalibration.json",
       "sha256": "4f0603856c36d78b62bf5434e71d55c17d31e14ac83032fa5cd2bd0d1a161fc8"
@@ -155,6 +167,82 @@
     "ph2_conformal_lr.json": {
       "source": "results/revision_v2/phase2/p2_5_conformal_h2_logreg.json",
       "sha256": "536c48695022ba46a6dd72ed3020c496a581426c7a7f928fd23a4a6a9d575bd5"
+    },
+    "ph2_calib_draws.json": {
+      "source": "results/revision_v2/phase2/p2_28_calibration_draw_variability.json",
+      "sha256": "098c89de3d0ef9ba8139f7d724ed6cbf8d2860d1f8ea07bb30ecdf26e9bfe68f"
+    },
+    "ph2_arrival_nested.json": {
+      "source": "results/revision_v2/phase2/p2_29_arrival_nested.json",
+      "sha256": "99fc5db1d835b6eae35826711a37f0eb6baa16480f9df516d93f13f446dd35a7"
+    },
+    "ph2_years_linkage.json": {
+      "source": "results/revision_v2/phase2/p2_30_versions_years_linkage.json",
+      "sha256": "fbbf2ccd2c5fdb64f9fd7a4b43d77620eaef066eb7b81f12d7240cb89b282d01"
+    },
+    "ph2_genuine_by_L.json": {
+      "source": "results/revision_v2/phase2/p2_31_genuine_measurement_by_L.json",
+      "sha256": "c46c0eed19ba422adc28d68e98ff417feefbf7fc3dbc8f9f149f9b479f8b8a4b"
+    },
+    "ph2_wide_e2e.json": {
+      "source": "results/revision_v2/phase2/p2_32_wide_grid_e2e.json",
+      "sha256": "2e3130f8d3bca8109fe3a3e962d8f97b5c38ae2190e1ea9c940ce7fd8061491e"
+    },
+    "ph2_wide_classical.json": {
+      "source": "results/revision_v2/phase2/p2_32_wide_grid_classical.json",
+      "sha256": "b92c05738f54512b5211bf0f7cdc64a0069161c61ec5c1bafcd9b42757fffca5"
+    },
+    "ph2_wide_contrasts.json": {
+      "source": "results/revision_v2/phase2/p2_33_wide_contrasts.json",
+      "sha256": "120fdc43e604fc203df32419cf7324abf693ed25ed6af5dac539379681d09cd9"
+    },
+    "ph2_lr4_grid.json": {
+      "source": "results/revision_v2/phase2/p2_35_lr1e4_grid_tuning.json",
+      "sha256": "dae78b002eddf6d895006a536bd816505778d329f9a9e9358a7d93570f6d935b"
+    },
+    "ph2_coverage_curve.json": {
+      "source": "results/revision_v2/phase2/p2_36_coverage_curve.json",
+      "sha256": "ed538fccd8e2856987eaa78c91a4e643d7cfc7190b264f5506e071f9cd7bd435"
+    },
+    "ph2_patient_level.json": {
+      "source": "results/revision_v2/phase2/p2_37_patient_level_coverage.json",
+      "sha256": "4245789e9be22b245a4d12c2d6b0fc87e0ee273726d0d9581d00b42707e51a09"
+    },
+    "ph3_mimic_h.json": {
+      "source": "results/revision_v2/phase3/p3_0_mimic_h.json",
+      "sha256": "88e348900288bc935bbefca7db33b522436b22855cad08b1a3849f3a2a492b93"
+    },
+    "ph3_mcmed_cohort.json": {
+      "source": "results/revision_v2/phase3/p3_1_mcmed_cohort.json",
+      "sha256": "c7a4ee888b72e0be4c59b741f16b10cd282d9543e12a1d7ea22175f68ff85e84"
+    },
+    "ph3_reproduction.json": {
+      "source": "results/revision_v2/phase3/p3_2_reproduction.json",
+      "sha256": "69eb77b7bae77fbfa1441dd35e55bfd278f16280aaa7d638a3f260d7f724bf6f"
+    },
+    "ph3_metrics.json": {
+      "source": "results/revision_v2/phase3/p3_4_metrics.json",
+      "sha256": "21d41e87fde2943f511e3ac0d3c84e4f0106af3644065c641cfe772417f47623"
+    },
+    "ph3_conformal.json": {
+      "source": "results/revision_v2/phase3/p3_5_conformal.json",
+      "sha256": "61e67f40efb17b02789cd97606a9a46776334565c326f0a6dadc70eaa7512bfb"
+    },
+    "ph3_hy_refit_H.json": {
+      "source": "results/revision_v2/phase3/p3_8_hy_refit_H.json",
+      "sha256": "b8b9825969c6747e3209214ea6041014d01c4a194074a9832fba3032723e2a7d"
+    },
+    "ph3_coverage_curve.json": {
+      "source": "results/revision_v2/phase3/p3_9_coverage_curve.json",
+      "sha256": "f8891cbc0b455802b331ebeee2f81c904cd5b4724972fa91b57402c217552410"
+    },
+    "ph3_recording.json": {
+      "source": "results/revision_v2/phase3/p3_7_recording.json",
+      "sha256": "13a24ca46601e6adca122595342258c6f523b3f51b62ee3a159be0d8a006543f"
+    },
+    "ph3_recal.json": {
+      "source": "results/revision_v2/phase3/p3_10_recal.json",
+      "sha256": "3ff2d1aa598152066940572ba99be243320b4b8e3dd47fbe35d06cd0d47d7b30"
     },
     "orig_chronological_shift.json": {
       "source": "data/m2_chronological_shift.json",

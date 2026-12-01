@@ -1,0 +1,91 @@
+{
+  "alpha": 0.1,
+  "validity_threshold": 0.89,
+  "n_final_calibration": 11099,
+  "final_calibration_positives": 774,
+  "n_test": 78492,
+  "beta_marginal": {
+    "n": 11099,
+    "k": 9990,
+    "mean": 0.9,
+    "sd": 0.0028473457313293524,
+    "sd_approx": 0.0028473457313293524,
+    "prob_at_or_above_threshold": 0.9996892876487697,
+    "central_95": [
+      0.8943514637965908,
+      0.9055120152241684
+    ]
+  },
+  "beta_class1_mondrian": {
+    "n": 774,
+    "k": 698,
+    "mean": 0.9006451612903226,
+    "sd": 0.010738423083868461,
+    "sd_approx": 0.010769372379266073,
+    "prob_at_or_above_threshold": 0.8395591354627232,
+    "central_95": [
+      0.8786422913673032,
+      0.9206906330684802
+    ]
+  },
+  "models": {
+    "hybrid_e2e": {
+      "seeds": 5,
+      "point_marginal": 0.8921342302400245,
+      "point_class1_mondrian": 0.8931011826544021,
+      "calib_draw_marginal_sd": 0.0034881324405902085,
+      "calib_draw_marginal_ci95": [
+        0.8851919940885694,
+        0.8985487693013301
+      ],
+      "calib_draw_marginal_share_at_or_above_threshold": 0.701,
+      "calib_draw_class1_mondrian_sd": 0.010125360937859904,
+      "calib_draw_class1_mondrian_ci95": [
+        0.8773948751642575,
+        0.9168552890932983
+      ],
+      "calib_draw_class1_mondrian_share_at_or_above_threshold": 0.672,
+      "marginal_shortfall_beta_sd_units": 2.762491984527367,
+      "class1_mondrian_shortfall_beta_sd_units": 0.7025220162216602
+    },
+    "xgboost_timing": {
+      "seeds": 5,
+      "point_marginal": 0.887807674667482,
+      "point_class1_mondrian": 0.9037450722733246,
+      "calib_draw_marginal_sd": 0.003225817856105488,
+      "calib_draw_marginal_ci95": [
+        0.8811364852469041,
+        0.89386497987056
+      ],
+      "calib_draw_marginal_share_at_or_above_threshold": 0.219,
+      "calib_draw_class1_mondrian_sd": 0.0070169323349295164,
+      "calib_draw_class1_mondrian_ci95": [
+        0.8909641918528253,
+        0.917313567674113
+      ],
+      "calib_draw_class1_mondrian_share_at_or_above_threshold": 0.979,
+      "marginal_shortfall_beta_sd_units": 4.281996807892288,
+      "class1_mondrian_shortfall_beta_sd_units": -0.2886746926239816
+    },
+    "logreg": {
+      "seeds": 1,
+      "point_marginal": 0.8946134637924884,
+      "point_class1_mondrian": 0.8943823915900131,
+      "calib_draw_marginal_sd": 0.0026210577992235745,
+      "calib_draw_marginal_ci95": [
+        0.8897085053253835,
+        0.9004662895581715
+      ],
+      "calib_draw_marginal_share_at_or_above_threshold": 0.972,
+      "calib_draw_class1_mondrian_sd": 0.012076784088417485,
+      "calib_draw_class1_mondrian_ci95": [
+        0.8690867279894875,
+        0.9144218134034166
+      ],
+      "calib_draw_class1_mondrian_share_at_or_above_threshold": 0.674,
+      "marginal_shortfall_beta_sd_units": 1.891774556297658,
+      "class1_mondrian_shortfall_beta_sd_units": 0.5832113012680208
+    }
+  },
+  "calibration_resamples": 1000
+}

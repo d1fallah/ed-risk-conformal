@@ -155,7 +155,8 @@ def main():
     if partB:
         import gen_assets_v2_b as B
         import gen_assets_v2_c as Cc
-        macros = macros + B.macros_B() + B.macros_C() + Cc.macros_D()
+        import gen_assets_v2_e as Ee
+        macros = macros + B.macros_B() + B.macros_C() + Cc.macros_D() + Ee.macros_E()
     n = write_macros(macros, os.path.join(PAPER, "rv_numbers.tex"), "rv_numbers")
     print("macros:", n)
     table_cohort()
@@ -164,7 +165,7 @@ def main():
     if partB:
         B.table_discrimination(); B.table_contrasts(); B.table_conformal_main(); B.table_intervals(); B.table_alpha(); B.table_lag_drift(); B.table_tuning(); B.table_calibration(); B.table_elixhauser(); B.table_duration(); B.table_stream(); B.table_other_models(); B.table_sweep(); B.table_years(); B.table_search(); B.table_acuity_shortcut(); B.table_fixed_cohort(); B.table_characteristics(); Cc.table_recording(); Cc.table_arrival(); Cc.table_static_cov(); Cc.table_intercept(); Cc.table_dedup()
         import gen_assets_v2_d as Dd
-        Dd.table_cohort_merged(); Dd.table_shortcuts_arrival(); Dd.table_discrimination_cal(); Dd.table_timing_slim()
+        Dd.table_cohort_merged(); Dd.table_shortcuts_arrival(); Dd.table_discrimination_cal(); Dd.table_timing_slim(); Ee.table_wide()
         print("tables B written")
     label_proxy()
 

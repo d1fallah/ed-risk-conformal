@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{External Evaluation on MC-MED}
+\label{tab:ext-discrimination}
+\begin{tabular}{llcccrr}
+\toprule
+Model & Site & AUROC [95\% CI] & Difference [95\% CI] & AUPRC & Slope & Intercept \\
+\midrule
+Logistic regression & MIMIC-IV-ED & 0.905 [0.900, 0.910] & -- & 0.432 & 1.06 & \ensuremath{-}0.20 \\
+ & MC-MED & 0.845 [0.836, 0.854] & \ensuremath{-}0.060 [\ensuremath{-}0.071, \ensuremath{-}0.050] & 0.175 & 0.91 & \ensuremath{-}1.56 \\
+\midrule
+Timing-aware trees & MIMIC-IV-ED & 0.913 [0.908, 0.918] & -- & 0.471 & 1.06 & \ensuremath{-}0.19 \\
+ & MC-MED & 0.871 [0.864, 0.879] & \ensuremath{-}0.042 [\ensuremath{-}0.051, \ensuremath{-}0.033] & 0.229 & 0.87 & \ensuremath{-}1.94 \\
+\midrule
+Hybrid GRU-D & MIMIC-IV-ED & 0.909 [0.904, 0.914] & -- & 0.454 & 1.10 & \ensuremath{-}0.27 \\
+ & MC-MED & 0.864 [0.856, 0.872] & \ensuremath{-}0.046 [\ensuremath{-}0.055, \ensuremath{-}0.036] & 0.215 & 1.02 & \ensuremath{-}1.99 \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}{\footnotesize\raggedright\emph{Note.} External evaluation: refitted models (no comorbidity count) for direct ED-to-ICU admission in $(L, L+24\,\mathrm{h}]$, mean over five seeds. AUROC with the patient-cluster bootstrap 95\% interval (1,000 resamples); Difference: MC-MED minus MIMIC-IV-ED (descriptive); AUPRC is not compared across sites; slope and intercept from the seed-averaged probability. MIMIC-IV-ED and MC-MED, retrospective single-center proxies.\par}
+\end{table*}

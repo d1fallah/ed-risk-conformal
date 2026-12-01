@@ -1,0 +1,260 @@
+{
+  "budget": "TUNING_BUDGET_WIDE.md",
+  "grid": [
+    [
+      32,
+      0.01
+    ],
+    [
+      64,
+      0.01
+    ],
+    [
+      128,
+      0.01
+    ],
+    [
+      32,
+      0.003
+    ],
+    [
+      64,
+      0.003
+    ],
+    [
+      128,
+      0.003
+    ],
+    [
+      32,
+      0.001
+    ],
+    [
+      64,
+      0.001
+    ],
+    [
+      128,
+      0.001
+    ],
+    [
+      32,
+      0.0003
+    ],
+    [
+      64,
+      0.0003
+    ],
+    [
+      128,
+      0.0003
+    ]
+  ],
+  "tuning_trace": [
+    {
+      "config": [
+        32,
+        0.01
+      ],
+      "reused_from_primary_grid": true,
+      "val_auroc_per_tune_seed": [
+        0.896770482222856,
+        0.8984113518089394,
+        0.895517153555049
+      ],
+      "val_auroc_mean": 0.8968996625289481
+    },
+    {
+      "config": [
+        64,
+        0.01
+      ],
+      "reused_from_primary_grid": true,
+      "val_auroc_per_tune_seed": [
+        0.8974143271451321,
+        0.8955606650562095,
+        0.8965050089103657
+      ],
+      "val_auroc_mean": 0.8964933337039024
+    },
+    {
+      "config": [
+        128,
+        0.01
+      ],
+      "reused_from_primary_grid": false,
+      "val_auroc_per_tune_seed": [
+        0.8978543400482287,
+        0.896965657503585,
+        0.896556626611786
+      ],
+      "val_auroc_mean": 0.8971255413878666
+    },
+    {
+      "config": [
+        32,
+        0.003
+      ],
+      "reused_from_primary_grid": true,
+      "val_auroc_per_tune_seed": [
+        0.899394233336462,
+        0.899367693598843,
+        0.8984721767870014
+      ],
+      "val_auroc_mean": 0.8990780345741021
+    },
+    {
+      "config": [
+        64,
+        0.003
+      ],
+      "reused_from_primary_grid": true,
+      "val_auroc_per_tune_seed": [
+        0.8997285429068964,
+        0.8995076062356462,
+        0.8996364321723279
+      ],
+      "val_auroc_mean": 0.8996241937716235
+    },
+    {
+      "config": [
+        128,
+        0.003
+      ],
+      "reused_from_primary_grid": false,
+      "val_auroc_per_tune_seed": [
+        0.8995191865217315,
+        0.899089633844263,
+        0.8990761171824715
+      ],
+      "val_auroc_mean": 0.8992283125161554
+    },
+    {
+      "config": [
+        32,
+        0.001
+      ],
+      "reused_from_primary_grid": false,
+      "val_auroc_per_tune_seed": [
+        0.9002245588328651,
+        0.8998512180031,
+        0.9002151047632412
+      ],
+      "val_auroc_mean": 0.9000969605330686
+    },
+    {
+      "config": [
+        64,
+        0.001
+      ],
+      "reused_from_primary_grid": false,
+      "val_auroc_per_tune_seed": [
+        0.9000134179445988,
+        0.9001134830068224,
+        0.9004522158668599
+      ],
+      "val_auroc_mean": 0.900193038939427
+    },
+    {
+      "config": [
+        128,
+        0.001
+      ],
+      "reused_from_primary_grid": false,
+      "val_auroc_per_tune_seed": [
+        0.9002444921121926,
+        0.9000126585815768,
+        0.9004300804347687
+      ],
+      "val_auroc_mean": 0.9002290770428459
+    },
+    {
+      "config": [
+        32,
+        0.0003
+      ],
+      "reused_from_primary_grid": false,
+      "val_auroc_per_tune_seed": [
+        0.9009669500913209,
+        0.9002481560387735,
+        0.9003811394880008
+      ],
+      "val_auroc_mean": 0.9005320818726984
+    },
+    {
+      "config": [
+        64,
+        0.0003
+      ],
+      "reused_from_primary_grid": false,
+      "val_auroc_per_tune_seed": [
+        0.9009056315272947,
+        0.9001644172815229,
+        0.9005323286656806
+      ],
+      "val_auroc_mean": 0.9005341258248327
+    },
+    {
+      "config": [
+        128,
+        0.0003
+      ],
+      "reused_from_primary_grid": false,
+      "val_auroc_per_tune_seed": [
+        0.9008246264769231,
+        0.8999524031257812,
+        0.9007129811286141
+      ],
+      "val_auroc_mean": 0.9004966702437729
+    }
+  ],
+  "selected_index": 10,
+  "selected": {
+    "hidden": 64,
+    "lr": 0.0003
+  },
+  "same_as_primary_selection": false,
+  "selected_on_grid_edge": true,
+  "finals": {
+    "42": {
+      "hid": 64,
+      "lr": 0.0003,
+      "seed": 42,
+      "val_auroc": 0.9009056315272947,
+      "epochs": 54,
+      "seconds": 1177.525028899996
+    },
+    "123": {
+      "hid": 64,
+      "lr": 0.0003,
+      "seed": 123,
+      "val_auroc": 0.9001644172815229,
+      "epochs": 35,
+      "seconds": 766.9259177999993
+    },
+    "7": {
+      "hid": 64,
+      "lr": 0.0003,
+      "seed": 7,
+      "val_auroc": 0.9005323286656806,
+      "epochs": 51,
+      "seconds": 1114.6666941999938
+    },
+    "456": {
+      "hid": 64,
+      "lr": 0.0003,
+      "seed": 456,
+      "val_auroc": 0.900824721397301,
+      "epochs": 75,
+      "seconds": 1633.6447602999979
+    },
+    "789": {
+      "hid": 64,
+      "lr": 0.0003,
+      "seed": 789,
+      "val_auroc": 0.9003661800364676,
+      "epochs": 37,
+      "seconds": 804.1368320999973
+    }
+  }
+}

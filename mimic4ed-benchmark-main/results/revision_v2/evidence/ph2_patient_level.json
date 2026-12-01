@@ -1,0 +1,409 @@
+{
+  "alpha": 0.1,
+  "draws": 20,
+  "seeds": [
+    42,
+    123,
+    7,
+    456,
+    789
+  ],
+  "n_test_stays": 78492,
+  "n_test_patients": 57920,
+  "positives_test_per_draw": {
+    "mean": 4544.9,
+    "std": 20.5526282094478
+  },
+  "n_fc_stays": 11099,
+  "n_fc_patients": 7380,
+  "per_seed": {
+    "42": {
+      "static_lac": {
+        "test_one_per_patient__full_calibration": {
+          "coverage": {
+            "mean": 0.8928927831491711,
+            "std": 0.00042731101175307257
+          },
+          "coverage_class1": {
+            "mean": 0.060617336017946846,
+            "std": 0.0011794716430080967
+          },
+          "set_size": {
+            "mean": 0.9301925069060774,
+            "std": 0.00031582490167853493
+          }
+        },
+        "test_one_per_patient__calibration_one_per_patient": {
+          "coverage": {
+            "mean": 0.8864865331491714,
+            "std": 0.0008903692545928248
+          },
+          "coverage_class1": {
+            "mean": 0.049791739879948546,
+            "std": 0.0012628431046997671
+          },
+          "set_size": {
+            "mean": 0.9213933011049724,
+            "std": 0.0011841045211715626
+          }
+        }
+      },
+      "static_mondrian_lac": {
+        "test_one_per_patient__full_calibration": {
+          "coverage": {
+            "mean": 0.912549205801105,
+            "std": 0.0005024040117239142
+          },
+          "coverage_class1": {
+            "mean": 0.8957970039548837,
+            "std": 0.0016813144660362898
+          },
+          "set_size": {
+            "mean": 1.1748213052486187,
+            "std": 0.0003564057051992171
+          }
+        },
+        "test_one_per_patient__calibration_one_per_patient": {
+          "coverage": {
+            "mean": 0.9056422651933704,
+            "std": 0.0010272977137683796
+          },
+          "coverage_class1": {
+            "mean": 0.9142381045133998,
+            "std": 0.005818569735767361
+          },
+          "set_size": {
+            "mean": 1.1925604281767954,
+            "std": 0.011811921326615266
+          }
+        }
+      }
+    },
+    "123": {
+      "static_lac": {
+        "test_one_per_patient__full_calibration": {
+          "coverage": {
+            "mean": 0.8944604627071824,
+            "std": 0.00043339907098287355
+          },
+          "coverage_class1": {
+            "mean": 0.09313726422897035,
+            "std": 0.0013761256790233902
+          },
+          "set_size": {
+            "mean": 0.9313734461325968,
+            "std": 0.00029151172312074714
+          }
+        },
+        "test_one_per_patient__calibration_one_per_patient": {
+          "coverage": {
+            "mean": 0.8858278660220995,
+            "std": 0.0015585680873493061
+          },
+          "coverage_class1": {
+            "mean": 0.07519306153531755,
+            "std": 0.00294824454670197
+          },
+          "set_size": {
+            "mean": 0.9198230317679558,
+            "std": 0.0020783122895993906
+          }
+        }
+      },
+      "static_mondrian_lac": {
+        "test_one_per_patient__full_calibration": {
+          "coverage": {
+            "mean": 0.9094034875690606,
+            "std": 0.0005148653500946466
+          },
+          "coverage_class1": {
+            "mean": 0.9029042540806025,
+            "std": 0.001760084424839091
+          },
+          "set_size": {
+            "mean": 1.1835151933701658,
+            "std": 0.000434531537482126
+          }
+        },
+        "test_one_per_patient__calibration_one_per_patient": {
+          "coverage": {
+            "mean": 0.9024447513812154,
+            "std": 0.0013922731804824574
+          },
+          "coverage_class1": {
+            "mean": 0.9089953205036021,
+            "std": 0.0028145658994728935
+          },
+          "set_size": {
+            "mean": 1.1862517265193369,
+            "std": 0.005042127584605116
+          }
+        }
+      }
+    },
+    "7": {
+      "static_lac": {
+        "test_one_per_patient__full_calibration": {
+          "coverage": {
+            "mean": 0.8900776933701657,
+            "std": 0.0004483389816694597
+          },
+          "coverage_class1": {
+            "mean": 0.05716312983643196,
+            "std": 0.0006590373727090391
+          },
+          "set_size": {
+            "mean": 0.9265262430939224,
+            "std": 0.0003410706642139434
+          }
+        },
+        "test_one_per_patient__calibration_one_per_patient": {
+          "coverage": {
+            "mean": 0.8834124654696133,
+            "std": 0.0011157091829916974
+          },
+          "coverage_class1": {
+            "mean": 0.04655651681193353,
+            "std": 0.001716295555353732
+          },
+          "set_size": {
+            "mean": 0.9174179903314916,
+            "std": 0.0015536278429110937
+          }
+        }
+      },
+      "static_mondrian_lac": {
+        "test_one_per_patient__full_calibration": {
+          "coverage": {
+            "mean": 0.9053263121546962,
+            "std": 0.00046467702613462385
+          },
+          "coverage_class1": {
+            "mean": 0.9013409983363522,
+            "std": 0.0016893255124077742
+          },
+          "set_size": {
+            "mean": 1.1728781077348067,
+            "std": 0.0004122350955632035
+          }
+        },
+        "test_one_per_patient__calibration_one_per_patient": {
+          "coverage": {
+            "mean": 0.9004998273480662,
+            "std": 0.0014506599534453973
+          },
+          "coverage_class1": {
+            "mean": 0.9146682941843629,
+            "std": 0.005420167392245696
+          },
+          "set_size": {
+            "mean": 1.1856500345303866,
+            "std": 0.00985183123593363
+          }
+        }
+      }
+    },
+    "456": {
+      "static_lac": {
+        "test_one_per_patient__full_calibration": {
+          "coverage": {
+            "mean": 0.8895165745856352,
+            "std": 0.00044392562172025055
+          },
+          "coverage_class1": {
+            "mean": 0.052025293830505595,
+            "std": 0.0005219418752909999
+          },
+          "set_size": {
+            "mean": 0.9252589779005523,
+            "std": 0.00031731784975892914
+          }
+        },
+        "test_one_per_patient__calibration_one_per_patient": {
+          "coverage": {
+            "mean": 0.8837586325966852,
+            "std": 0.001191885556797908
+          },
+          "coverage_class1": {
+            "mean": 0.04196847541339477,
+            "std": 0.001601795865137648
+          },
+          "set_size": {
+            "mean": 0.9175794198895029,
+            "std": 0.001614919640202079
+          }
+        }
+      },
+      "static_mondrian_lac": {
+        "test_one_per_patient__full_calibration": {
+          "coverage": {
+            "mean": 0.9074671961325966,
+            "std": 0.00047353964386072584
+          },
+          "coverage_class1": {
+            "mean": 0.8975025935460227,
+            "std": 0.0018272920213917054
+          },
+          "set_size": {
+            "mean": 1.1709573549723757,
+            "std": 0.00047574681444427947
+          }
+        },
+        "test_one_per_patient__calibration_one_per_patient": {
+          "coverage": {
+            "mean": 0.901497755524862,
+            "std": 0.0010257888877588013
+          },
+          "coverage_class1": {
+            "mean": 0.9058109125571425,
+            "std": 0.005250501058521643
+          },
+          "set_size": {
+            "mean": 1.177663156077348,
+            "std": 0.0072665165466733175
+          }
+        }
+      }
+    },
+    "789": {
+      "static_lac": {
+        "test_one_per_patient__full_calibration": {
+          "coverage": {
+            "mean": 0.8921771408839779,
+            "std": 0.00040135931489960867
+          },
+          "coverage_class1": {
+            "mean": 0.07869151452747096,
+            "std": 0.001274536922191711
+          },
+          "set_size": {
+            "mean": 0.9285790745856355,
+            "std": 0.00029214743617911966
+          }
+        },
+        "test_one_per_patient__calibration_one_per_patient": {
+          "coverage": {
+            "mean": 0.8845286602209944,
+            "std": 0.0013802144071489494
+          },
+          "coverage_class1": {
+            "mean": 0.0646400159269244,
+            "std": 0.0024625242813135283
+          },
+          "set_size": {
+            "mean": 0.9180896063535912,
+            "std": 0.001988689916682439
+          }
+        }
+      },
+      "static_mondrian_lac": {
+        "test_one_per_patient__full_calibration": {
+          "coverage": {
+            "mean": 0.9058546270718233,
+            "std": 0.0004735528960266117
+          },
+          "coverage_class1": {
+            "mean": 0.9117270068117016,
+            "std": 0.0017061000465292383
+          },
+          "set_size": {
+            "mean": 1.1940892610497238,
+            "std": 0.0004305298210415013
+          }
+        },
+        "test_one_per_patient__calibration_one_per_patient": {
+          "coverage": {
+            "mean": 0.9000811464088396,
+            "std": 0.0011522509274247965
+          },
+          "coverage_class1": {
+            "mean": 0.916378723268758,
+            "std": 0.0018379221849863115
+          },
+          "set_size": {
+            "mean": 1.1923989986187844,
+            "std": 0.0024071880762121336
+          }
+        }
+      }
+    }
+  },
+  "summary_over_seeds": {
+    "static_lac": {
+      "test_one_per_patient__full_calibration": {
+        "coverage": {
+          "mean": 0.8918249309392264,
+          "std": 0.0020366477398701577
+        },
+        "coverage_class1": {
+          "mean": 0.06832690768826515,
+          "std": 0.017123002892604582
+        },
+        "set_size": {
+          "mean": 0.9283860497237569,
+          "std": 0.0025230211225961813
+        },
+        "sd_over_draws_within_seed_mean": {
+          "coverage": 0.00043086680020505295,
+          "coverage_class1": 0.0010022226984446475
+        }
+      },
+      "test_one_per_patient__calibration_one_per_patient": {
+        "coverage": {
+          "mean": 0.8848028314917128,
+          "std": 0.0013213805236652017
+        },
+        "coverage_class1": {
+          "mean": 0.05562996191350376,
+          "std": 0.01384688047950446
+        },
+        "set_size": {
+          "mean": 0.9188606698895028,
+          "std": 0.001707177942152365
+        },
+        "sd_over_draws_within_seed_mean": {
+          "coverage": 0.0012273492977761373,
+          "coverage_class1": 0.0019983406706413293
+        }
+      }
+    },
+    "static_mondrian_lac": {
+      "test_one_per_patient__full_calibration": {
+        "coverage": {
+          "mean": 0.9081201657458564,
+          "std": 0.002942276474140726
+        },
+        "coverage_class1": {
+          "mean": 0.9018543713459126,
+          "std": 0.006214185513271524
+        },
+        "set_size": {
+          "mean": 1.1792522444751383,
+          "std": 0.009583551371917612
+        },
+        "sd_over_draws_within_seed_mean": {
+          "coverage": 0.0004858077855681044,
+          "coverage_class1": 0.00173282329424082
+        }
+      },
+      "test_one_per_patient__calibration_one_per_patient": {
+        "coverage": {
+          "mean": 0.9020331491712709,
+          "std": 0.0022160308997663373
+        },
+        "coverage_class1": {
+          "mean": 0.9120182710054531,
+          "std": 0.004433772553784677
+        },
+        "set_size": {
+          "mean": 1.1869048687845303,
+          "std": 0.006115171139492483
+        },
+        "sd_over_draws_within_seed_mean": {
+          "coverage": 0.0012096541325759664,
+          "coverage_class1": 0.0042283452541987815
+        }
+      }
+    }
+  }
+}

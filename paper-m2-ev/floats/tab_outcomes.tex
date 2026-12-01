@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Outcome definitions. Death is not part of the external outcome because MC-MED records death only at discharge and without a time. MIMIC-IV-ED and MC-MED, retrospective single-center proxies.}
+\label{tab:outcomes}
+\begin{tabular}{p{2.3cm}p{2.7cm}p{3.0cm}p{3.6cm}p{3.6cm}p{2.3cm}}
+\toprule
+Outcome & Event & Window & Anchor and event time & Population & Used for \\
+\midrule
+Primary ($Y_L$) & ICU admission or in-hospital death & $(L, L+24\,\mathrm{h}]$, observed in hospital only & $L$ = 2\,h after arrival & Stays still in the ED at $L$, without ICU admission or death at or before $L$ & Main analyses, MIMIC-IV-ED \\
+Secondary & In-hospital death or ICU transfer & Within 12\,h of ED departure & Departure from the ED & Stays eligible and event-free at $L$ & Ranking check at the landmark \\
+End-of-stay (audited) & In-hospital death or ICU transfer & Within 12\,h of ED departure & Departure from the ED & Adult stays with a recorded triage acuity; last ten ED vital-sign rows & Audit of the earlier task only \\
+External & Direct ED-to-ICU admission & $(L, L+24\,\mathrm{h}]$ & MC-MED: time of the admission order; MIMIC-IV-ED: hospital admission time of the first care unit after the ED & Visits still in the ED at $L$ with no admission order at or before $L$ & External evaluation, both sites \\
+External, departure time & Direct ED-to-ICU admission & Event time = ED departure & ED departure at both sites & As for External & Sensitivity analysis \\
+\bottomrule
+\end{tabular}
+\end{table*}

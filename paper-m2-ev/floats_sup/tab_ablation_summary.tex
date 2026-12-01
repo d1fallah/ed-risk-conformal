@@ -1,0 +1,34 @@
+\begin{table}[t]
+\centering
+\caption{Ablation analyses; each row is copied from the table that reports it in full. Difference: variant minus reference (timing features added: AUROC with minus without them; architecture rows: Hybrid GRU-D minus the variant, mean $\pm$ SD over five seeds), with the patient-cluster bootstrap 95\% interval. Reference and Variant: AUROC (seed mean) or, for conformal rows, coverage. \posthoc{}: analysis added after the analysis plan. MIMIC-IV-ED and MC-MED, retrospective single-center proxies.}
+\label{tab:ablation}
+\begin{tabular}{p{4.3cm}p{3.7cm}lccl}
+\toprule
+Ablation & Setting & Model & Reference & Variant & Difference [95\% CI] \\
+\midrule
+\multicolumn{6}{l}{\emph{Inputs and timing}} \\
+Workflow quantities added to arrival information\posthoc{} & End-of-stay task, MIMIC-IV-ED & Logistic regression & 0.880 & 0.911 & +0.031 [+0.028, +0.034] \\
+Copied triage row removed\posthoc{} & 2\,h, primary outcome, MIMIC-IV-ED & Logistic regression & 0.896 & 0.895 & \ensuremath{-}0.00059 [\ensuremath{-}0.00098, \ensuremath{-}0.00018] \\
+ & & Timing-aware trees & 0.905 & 0.905 & \ensuremath{-}0.00052 [\ensuremath{-}0.00104, \ensuremath{-}0.00002] \\
+Timing features removed\posthoc{} & 2\,h, primary outcome, MIMIC-IV-ED & Logistic regression & 0.896 & 0.891 & \ensuremath{-}0.00508 [\ensuremath{-}0.00604, \ensuremath{-}0.00411] \\
+ & & Timing-aware trees & 0.905 & 0.899 & \ensuremath{-}0.00598 [\ensuremath{-}0.00693, \ensuremath{-}0.00508] \\
+Timing features added & 2\,h, external outcome, MIMIC-IV-ED & Timing-aware trees & -- & -- & +0.0063 [+0.0050, +0.0076] \\
+ & & Logistic regression & -- & -- & +0.0051 [+0.0038, +0.0064] \\
+Timing features added & 2\,h, external outcome, MC-MED & Timing-aware trees & -- & -- & +0.0019 [\ensuremath{-}0.0002, +0.0039] \\
+ & & Logistic regression & -- & -- & \ensuremath{-}0.0099 [\ensuremath{-}0.0124, \ensuremath{-}0.0073] \\
+Comorbidity count removed & End-of-stay task, MIMIC-IV-ED & Hybrid GRU-D & -- & -- & \ensuremath{-}0.0008 (mean of five seeds) \\
+ &  & Timing-aware trees & 0.9271 & 0.9260 & \ensuremath{-}0.0011 [\ensuremath{-}0.0017, \ensuremath{-}0.0006] \\
+Comorbidity count removed (landmark) & 2\,h, external outcome, MIMIC-IV-ED & Logistic regression & -- & -- & \ensuremath{-}0.0005 [\ensuremath{-}0.0009, \ensuremath{-}0.0001] \\
+ &  & Timing-aware trees & -- & -- & \ensuremath{-}0.0007 [\ensuremath{-}0.0014, \ensuremath{-}0.0000] \\
+ &  & Hybrid GRU-D & -- & -- & \ensuremath{-}0.0009 [\ensuremath{-}0.0016, \ensuremath{-}0.0002] \\
+\midrule
+\multicolumn{6}{l}{\emph{Architecture (2\,h, primary outcome, MIMIC-IV-ED)}} \\
+Static branch removed (Temporal-Only GRU-D) & Contrast, significant: yes & Hybrid GRU-D & 0.902 & 0.879 & +0.0229\,$\pm$\,0.0008 [+0.0204, +0.0255] \\
+Joint training replaced by a frozen encoder & Contrast, significant: no & Hybrid GRU-D & 0.902 & 0.903 & \ensuremath{-}0.0010\,$\pm$\,0.0006 [\ensuremath{-}0.0015, \ensuremath{-}0.0007] \\
+\midrule
+\multicolumn{6}{l}{\emph{Conformal calibration (reference and variant: coverage)}} \\
+Static LAC to static Mondrian-LAC, class-1 coverage & 2\,h, primary outcome, MIMIC-IV-ED & Hybrid GRU-D & 0.065\,$\pm$\,0.017 & 0.893\,$\pm$\,0.006 & -- \\
+Static Mondrian-LAC to online Mondrian-ECI, marginal coverage & 2\,h, external outcome, MC-MED & Hybrid GRU-D, no count & 0.815\,$\pm$\,0.007 & 0.898\,$\pm$\,0.001 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

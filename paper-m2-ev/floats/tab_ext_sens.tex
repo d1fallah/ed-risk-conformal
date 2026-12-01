@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\caption{Sensitivity analyses of the external evaluation (differences of AUROC with patient-cluster bootstrap 95\% intervals; seed-averaged). MIMIC-IV-ED and MC-MED, retrospective single-center proxies.}
+\label{tab:ext-sens}
+\begin{tabular}{lll}
+\toprule
+Model & MIMIC-IV-ED & MC-MED \\
+\midrule
+\multicolumn{3}{l}{\emph{Timing features: AUROC with timing features minus without}} \\
+Trees & +0.0063 [+0.0050, +0.0076] & +0.0019 [\ensuremath{-}0.0002, +0.0039] \\
+Logistic regression & +0.0051 [+0.0038, +0.0064] & \ensuremath{-}0.0099 [\ensuremath{-}0.0124, \ensuremath{-}0.0073] \\
+\midrule
+\multicolumn{3}{l}{\emph{Trained on the external outcome: AUROC minus the model trained on the primary outcome}} \\
+Trees & \ensuremath{-}0.0010 [\ensuremath{-}0.0017, \ensuremath{-}0.0004] & \ensuremath{-}0.0036 [\ensuremath{-}0.0047, \ensuremath{-}0.0024] \\
+Logistic regression & \ensuremath{-}0.0002 [\ensuremath{-}0.0006, +0.0002] & +0.0002 [\ensuremath{-}0.0017, +0.0021] \\
+\midrule
+\multicolumn{3}{l}{\emph{ED departure as the event time at both sites: AUROC (difference: MC-MED minus MIMIC-IV-ED, before rounding)}} \\
+Logistic regression & 0.920 & 0.866 (difference \ensuremath{-}0.053 [\ensuremath{-}0.063, \ensuremath{-}0.044]) \\
+Timing-aware trees & 0.926 & 0.889 (difference \ensuremath{-}0.038 [\ensuremath{-}0.046, \ensuremath{-}0.029]) \\
+Hybrid GRU-D & 0.923 & 0.881 (difference \ensuremath{-}0.042 [\ensuremath{-}0.051, \ensuremath{-}0.033]) \\
+\midrule
+\multicolumn{3}{l}{\emph{Without the comorbidity count, on MIMIC-IV-ED: AUROC minus the model with the count}} \\
+Logistic regression & \multicolumn{2}{l}{\ensuremath{-}0.0005 [\ensuremath{-}0.0009, \ensuremath{-}0.0001]} \\
+Timing-aware trees & \multicolumn{2}{l}{\ensuremath{-}0.0007 [\ensuremath{-}0.0014, \ensuremath{-}0.0000]} \\
+Hybrid GRU-D & \multicolumn{2}{l}{\ensuremath{-}0.0009 [\ensuremath{-}0.0016, \ensuremath{-}0.0002]} \\
+\bottomrule
+\end{tabular}
+\end{table}

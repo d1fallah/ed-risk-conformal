@@ -1,0 +1,345 @@
+{
+  "budget": "PHASE_C_PLAN.md (C3)",
+  "grid": [
+    [
+      32,
+      0.01
+    ],
+    [
+      64,
+      0.01
+    ],
+    [
+      128,
+      0.01
+    ],
+    [
+      32,
+      0.003
+    ],
+    [
+      64,
+      0.003
+    ],
+    [
+      128,
+      0.003
+    ],
+    [
+      32,
+      0.001
+    ],
+    [
+      64,
+      0.001
+    ],
+    [
+      128,
+      0.001
+    ],
+    [
+      32,
+      0.0003
+    ],
+    [
+      64,
+      0.0003
+    ],
+    [
+      128,
+      0.0003
+    ],
+    [
+      32,
+      0.0001
+    ],
+    [
+      64,
+      0.0001
+    ],
+    [
+      128,
+      0.0001
+    ]
+  ],
+  "tuning_trace": [
+    {
+      "config": [
+        32,
+        0.01
+      ],
+      "new_in_this_analysis": false,
+      "val_auroc_per_tune_seed": [
+        0.896770482222856,
+        0.8984113518089394,
+        0.895517153555049
+      ],
+      "val_auroc_mean": 0.8968996625289481,
+      "epochs_per_tune_seed": [
+        19,
+        39,
+        19
+      ]
+    },
+    {
+      "config": [
+        64,
+        0.01
+      ],
+      "new_in_this_analysis": false,
+      "val_auroc_per_tune_seed": [
+        0.8974143271451321,
+        0.8955606650562095,
+        0.8965050089103657
+      ],
+      "val_auroc_mean": 0.8964933337039024,
+      "epochs_per_tune_seed": [
+        21,
+        21,
+        17
+      ]
+    },
+    {
+      "config": [
+        128,
+        0.01
+      ],
+      "new_in_this_analysis": false,
+      "val_auroc_per_tune_seed": [
+        0.8978543400482287,
+        0.896965657503585,
+        0.896556626611786
+      ],
+      "val_auroc_mean": 0.8971255413878666,
+      "epochs_per_tune_seed": [
+        13,
+        20,
+        17
+      ]
+    },
+    {
+      "config": [
+        32,
+        0.003
+      ],
+      "new_in_this_analysis": false,
+      "val_auroc_per_tune_seed": [
+        0.899394233336462,
+        0.899367693598843,
+        0.8984721767870014
+      ],
+      "val_auroc_mean": 0.8990780345741021,
+      "epochs_per_tune_seed": [
+        19,
+        18,
+        17
+      ]
+    },
+    {
+      "config": [
+        64,
+        0.003
+      ],
+      "new_in_this_analysis": false,
+      "val_auroc_per_tune_seed": [
+        0.8997285429068964,
+        0.8995076062356462,
+        0.8996364321723279
+      ],
+      "val_auroc_mean": 0.8996241937716235,
+      "epochs_per_tune_seed": [
+        19,
+        35,
+        24
+      ]
+    },
+    {
+      "config": [
+        128,
+        0.003
+      ],
+      "new_in_this_analysis": false,
+      "val_auroc_per_tune_seed": [
+        0.8995191865217315,
+        0.899089633844263,
+        0.8990761171824715
+      ],
+      "val_auroc_mean": 0.8992283125161554,
+      "epochs_per_tune_seed": [
+        19,
+        35,
+        19
+      ]
+    },
+    {
+      "config": [
+        32,
+        0.001
+      ],
+      "new_in_this_analysis": false,
+      "val_auroc_per_tune_seed": [
+        0.9002245588328651,
+        0.8998512180031,
+        0.9002151047632412
+      ],
+      "val_auroc_mean": 0.9000969605330686,
+      "epochs_per_tune_seed": [
+        32,
+        35,
+        53
+      ]
+    },
+    {
+      "config": [
+        64,
+        0.001
+      ],
+      "new_in_this_analysis": false,
+      "val_auroc_per_tune_seed": [
+        0.9000134179445988,
+        0.9001134830068224,
+        0.9004522158668599
+      ],
+      "val_auroc_mean": 0.900193038939427,
+      "epochs_per_tune_seed": [
+        32,
+        35,
+        47
+      ]
+    },
+    {
+      "config": [
+        128,
+        0.001
+      ],
+      "new_in_this_analysis": false,
+      "val_auroc_per_tune_seed": [
+        0.9002444921121926,
+        0.9000126585815768,
+        0.9004300804347687
+      ],
+      "val_auroc_mean": 0.9002290770428459,
+      "epochs_per_tune_seed": [
+        32,
+        35,
+        51
+      ]
+    },
+    {
+      "config": [
+        32,
+        0.0003
+      ],
+      "new_in_this_analysis": false,
+      "val_auroc_per_tune_seed": [
+        0.9009669500913209,
+        0.9002481560387735,
+        0.9003811394880008
+      ],
+      "val_auroc_mean": 0.9005320818726984,
+      "epochs_per_tune_seed": [
+        54,
+        35,
+        51
+      ]
+    },
+    {
+      "config": [
+        64,
+        0.0003
+      ],
+      "new_in_this_analysis": false,
+      "val_auroc_per_tune_seed": [
+        0.9009056315272947,
+        0.9001644172815229,
+        0.9005323286656806
+      ],
+      "val_auroc_mean": 0.9005341258248327,
+      "epochs_per_tune_seed": [
+        54,
+        35,
+        51
+      ]
+    },
+    {
+      "config": [
+        128,
+        0.0003
+      ],
+      "new_in_this_analysis": false,
+      "val_auroc_per_tune_seed": [
+        0.9008246264769231,
+        0.8999524031257812,
+        0.9007129811286141
+      ],
+      "val_auroc_mean": 0.9004966702437729,
+      "epochs_per_tune_seed": [
+        54,
+        35,
+        51
+      ]
+    },
+    {
+      "config": [
+        32,
+        0.0001
+      ],
+      "new_in_this_analysis": true,
+      "val_auroc_per_tune_seed": [
+        0.9006011459395492,
+        0.8999551368326604,
+        0.8992987434364458
+      ],
+      "val_auroc_mean": 0.899951675402885,
+      "epochs_per_tune_seed": [
+        90,
+        59,
+        56
+      ]
+    },
+    {
+      "config": [
+        64,
+        0.0001
+      ],
+      "new_in_this_analysis": true,
+      "val_auroc_per_tune_seed": [
+        0.8999355452666928,
+        0.8999979838911765,
+        0.8997461221608556
+      ],
+      "val_auroc_mean": 0.8998932171062416,
+      "epochs_per_tune_seed": [
+        56,
+        59,
+        59
+      ]
+    },
+    {
+      "config": [
+        128,
+        0.0001
+      ],
+      "new_in_this_analysis": true,
+      "val_auroc_per_tune_seed": [
+        0.8996792602467686,
+        0.9000594543278074,
+        0.8996131766797794
+      ],
+      "val_auroc_mean": 0.8997839637514518,
+      "epochs_per_tune_seed": [
+        54,
+        70,
+        51
+      ]
+    }
+  ],
+  "selected_index": 10,
+  "selected": {
+    "hidden": 64,
+    "lr": 0.0003
+  },
+  "selected_is_new_lr": false,
+  "max_epochs": 100,
+  "finals": {}
+}

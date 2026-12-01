@@ -1,0 +1,255 @@
+{
+  "definition": "recovered year = earliest year consistent with the anchor-year group; true year up to 2 years later; training stays have a recovered year of at most 2016, so a true year of at most 2018",
+  "groups": {
+    "all_test": {
+      "stays": 78492,
+      "patients": 57920,
+      "events": 6088,
+      "prevalence": 0.07756204453957091,
+      "auroc_hybrid_e2e": {
+        "mean": 0.9015580776550124,
+        "std": 0.00047396888718462537
+      },
+      "auroc_xgboost_timing": {
+        "mean": 0.9048774410046679,
+        "std": 0.000202928835969868
+      },
+      "auroc_logreg": {
+        "mean": 0.8956406257021395,
+        "std": 0.0
+      },
+      "bootstrap_ci_auroc_of_seed_averaged_score": {
+        "hybrid_e2e": [
+          0.8981697470546351,
+          0.9070300632279101
+        ],
+        "xgboost_timing": [
+          0.901209057075439,
+          0.9097576252169605
+        ],
+        "logreg": [
+          0.8913941733088797,
+          0.9005449827100493
+        ]
+      },
+      "bootstrap_ci_differences": {
+        "hybrid_e2e_minus_xgboost_timing": [
+          -0.0037860560301716415,
+          -0.0022002743708721905
+        ],
+        "hybrid_e2e_minus_logreg": [
+          0.005039877684398128,
+          0.007835248083240412
+        ],
+        "logreg_minus_xgboost_timing": [
+          -0.010817067830795881,
+          -0.008145987175968376
+        ]
+      },
+      "bootstrap_resamples": 200,
+      "coverage_static": {
+        "static_lac": {
+          "coverage": {
+            "mean": 0.8921342302400245,
+            "std": 0.0017820416925154999
+          },
+          "coverage_class1": {
+            "mean": 0.06537450722733247,
+            "std": 0.017350761286997363
+          },
+          "set_size": {
+            "mean": 0.929192783977985,
+            "std": 0.0021424375154915866
+          }
+        },
+        "static_mondrian_lac": {
+          "coverage": {
+            "mean": 0.9060286398613873,
+            "std": 0.0025330164603962315
+          },
+          "coverage_class1": {
+            "mean": 0.8931011826544021,
+            "std": 0.006224906282881977
+          },
+          "set_size": {
+            "mean": 1.1894460581970137,
+            "std": 0.00975500125493889
+          }
+        }
+      }
+    },
+    "year_2017": {
+      "stays": 64243,
+      "patients": 54247,
+      "events": 5116,
+      "prevalence": 0.07963513534548511,
+      "auroc_hybrid_e2e": {
+        "mean": 0.903510822168044,
+        "std": 0.000604939253811996
+      },
+      "auroc_xgboost_timing": {
+        "mean": 0.9069171234926614,
+        "std": 0.00015790662291682912
+      },
+      "auroc_logreg": {
+        "mean": 0.8972127478661277,
+        "std": 0.0
+      },
+      "coverage_static": {
+        "static_lac": {
+          "coverage": {
+            "mean": 0.8897872141711936,
+            "std": 0.0018984525824398868
+          },
+          "coverage_class1": {
+            "mean": 0.06528537920250195,
+            "std": 0.016799208306139093
+          },
+          "set_size": {
+            "mean": 0.9273695188580857,
+            "std": 0.002409875545264915
+          }
+        },
+        "static_mondrian_lac": {
+          "coverage": {
+            "mean": 0.9066170633376398,
+            "std": 0.003065561291741912
+          },
+          "coverage_class1": {
+            "mean": 0.8928459734167319,
+            "std": 0.006675072433428726
+          },
+          "set_size": {
+            "mean": 1.1818719549211587,
+            "std": 0.010062543577979961
+          }
+        }
+      }
+    },
+    "year_2018": {
+      "stays": 9570,
+      "patients": 6522,
+      "events": 681,
+      "prevalence": 0.07115987460815047,
+      "auroc_hybrid_e2e": {
+        "mean": 0.8925381714666892,
+        "std": 0.0006412714318032568
+      },
+      "auroc_xgboost_timing": {
+        "mean": 0.8937593511358642,
+        "std": 0.0006738418853955954
+      },
+      "auroc_logreg": {
+        "mean": 0.8893785303454631,
+        "std": 0.0
+      },
+      "coverage_static": {
+        "static_lac": {
+          "coverage": {
+            "mean": 0.9004388714733542,
+            "std": 0.002242834192281996
+          },
+          "coverage_class1": {
+            "mean": 0.06519823788546256,
+            "std": 0.022065555073435345
+          },
+          "set_size": {
+            "mean": 0.936342737722048,
+            "std": 0.0025535711421702523
+          }
+        },
+        "static_mondrian_lac": {
+          "coverage": {
+            "mean": 0.9020898641588297,
+            "std": 0.001315535873773681
+          },
+          "coverage_class1": {
+            "mean": 0.8930983847283407,
+            "std": 0.0055334636362457425
+          },
+          "set_size": {
+            "mean": 1.2206896551724138,
+            "std": 0.008964518532717767
+          }
+        }
+      }
+    },
+    "year_2019_plus": {
+      "stays": 4679,
+      "patients": 3144,
+      "events": 291,
+      "prevalence": 0.062192776234238085,
+      "auroc_hybrid_e2e": {
+        "mean": 0.8944542598213812,
+        "std": 0.001557255653869393
+      },
+      "auroc_xgboost_timing": {
+        "mean": 0.8959573438336983,
+        "std": 0.0007182754204784117
+      },
+      "auroc_logreg": {
+        "mean": 0.891286607962359,
+        "std": 0.0
+      },
+      "bootstrap_ci_auroc_of_seed_averaged_score": {
+        "hybrid_e2e": [
+          0.875612411332105,
+          0.9145649916183727
+        ],
+        "xgboost_timing": [
+          0.8766640031604707,
+          0.9154111783373333
+        ],
+        "logreg": [
+          0.8710770345658779,
+          0.9103009321059042
+        ]
+      },
+      "bootstrap_ci_differences": {
+        "hybrid_e2e_minus_xgboost_timing": [
+          -0.005011522651851735,
+          0.002742121966388427
+        ],
+        "hybrid_e2e_minus_logreg": [
+          -0.0023335305638849417,
+          0.012223215959895548
+        ],
+        "logreg_minus_xgboost_timing": [
+          -0.01312278998137699,
+          0.0019408761803739038
+        ]
+      },
+      "bootstrap_resamples": 1000,
+      "coverage_static": {
+        "static_lac": {
+          "coverage": {
+            "mean": 0.907373370378286,
+            "std": 0.0015821120344793088
+          },
+          "coverage_class1": {
+            "mean": 0.06735395189003437,
+            "std": 0.01658765413903391
+          },
+          "set_size": {
+            "mean": 0.9396024791622141,
+            "std": 0.0016036188486688776
+          }
+        },
+        "static_mondrian_lac": {
+          "coverage": {
+            "mean": 0.9060055567428937,
+            "std": 0.0013035221784122102
+          },
+          "coverage_class1": {
+            "mean": 0.8975945017182131,
+            "std": 0.008556632026109111
+          },
+          "set_size": {
+            "mean": 1.2295362256892497,
+            "std": 0.008366565134030111
+          }
+        }
+      }
+    }
+  }
+}

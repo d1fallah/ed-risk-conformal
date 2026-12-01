@@ -1,4 +1,4 @@
-"""Part C of the asset generator: macros, tables and the figure for the analyses added after the external review (recording practice by year, arrival
+"""Part C of the asset generator: macros, tables and the figure for the analyses added after the pre-submission critique (recording practice by year, arrival
 information, bootstrap intervals of static coverage, precision-recall operating points, intercept recalibration)."""
 import os
 import sys
@@ -101,7 +101,11 @@ def table_recording():
                                 ev.get(RC_, b + "/first_row_equals_triage_share_of_comparable", fmt="pct")]) + NL)
     tex = _wrap("tab:recording", "Recording of ED vital signs by approximate calendar year (stays eligible at the two-hour landmark; the training period ends in 2016 and the test period begins in 2017; "
                 + ev.get(RC_, "/by_year/2008/stays", fmt=",d") + " stay of 2008 omitted). Delay: hours from arrival to the first charted ED vital sign, median (interquartile range), among stays with one. "
-                "Copy of triage: share of stays whose first ED vital-sign row has the same values as the triage measurement (stays with at least three comparable vital signs).",
+                "Copy of triage: share of stays whose first ED vital-sign row has the same values as the triage measurement (stays with at least three comparable vital signs). "
+                "The year is the earliest year consistent with the three-year anchor-year group of the patient, so the true year is up to " + ev.get("ph2_years_linkage.json", "/max_error_years", fmt="d")
+                + " years later; the documented coverage of MIMIC-IV-ED is " + ev.get("ph2_years_linkage.json", "/documented_ed_coverage/0", fmt="d") + " to " + ev.get("ph2_years_linkage.json", "/documented_ed_coverage/1", fmt="d")
+                + ", so the rows for 2009 and 2010 hold stays whose true year is probably " + ev.get("ph2_years_linkage.json", "/documented_ed_coverage/0", fmt="d") + " or later, and the row for 2020 holds "
+                + ev.get("ph2_years_linkage.json", "/stays_whose_whole_range_is_after_doc_last", fmt=",d") + " stays whose recovered year, even at its earliest, lies after that coverage (their cause was not determined).",
                 "lrrcc", "Year & Stays & No ED vital sign by $L$ & Delay to first ED row, h & Copy of triage", rows)
     write("tab_recording", tex, ev)
 

@@ -1,0 +1,73 @@
+% Supplementary material for the external-validation draft. Tables are generated from frozen evidence (see ../mimic4ed-benchmark-main/src/revision_v2/paper_v2/),
+% The TRIPOD+AI checklist (sections/supp_tripod.tex, built by tripod_checklist.tex) is a separate file. Merged tables and shortened captions come from compose_ev_floats.py
+% (every cell copied from a generated float); floats_sup/ holds supplement copies with shortened captions, read before floats/ (the extended version uses floats/).
+% Tables appear in the order of their first citation in main.tex; main-text locations are read from main.aux (M- prefix).
+\input{preamble}
+\input{rv_numbers}
+\input{rv3_numbers}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xr}
+\externaldocument[M-]{main}
+\newif\ifextended   % false here: sentences kept only for the extended version are skipped (supp_methods.tex)
+% shortened-caption copies first, then the common floats
+\makeatletter\def\input@path{{floats_sup/}{floats/}{sections/}}\makeatother
+% Tables flow with the text (no forced position); float pages are not stretched.
+\let\origtable\table
+\let\endorigtable\endtable
+\newcommand{\TABFONT}{\scriptsize}
+\renewenvironment{table}[1][]{\origtable[!htbp]\TABFONT\let\footnotesize\scriptsize}{\endorigtable}
+\renewenvironment{table*}[1][]{\begin{table}}{\end{table}}
+\setcounter{topnumber}{5}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{8}
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.7}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}\setlength{\floatsep}{6pt plus 2pt minus 2pt}\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\makeatletter\setlength\@fptop{0pt}\setlength\@fpsep{8pt}\setlength\@fpbot{0pt plus 1fil}\makeatother
+\addtolength{\textheight}{24pt}\addtolength{\topmargin}{-4pt}
+\begin{document}
+\onecolumn
+\small
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\markboth{IEEE Journal of Biomedical and Health Informatics}{}
+\begin{center}{\large\bfseries Supplementary Material}\\[2pt]{\small Emergency Department Deterioration Models Need a Stated Prediction Time and Class-Specific Conformal Coverage. Akram Difallah, Abdelhafid Dakhia, and Rachida Saouli}\end{center}
+
+\section*{Supplementary Methods}
+\begingroup\footnotesize\input{supp_methods}\endgroup
+
+\section*{Supplementary Results}
+\begingroup\footnotesize\input{supp_results}\endgroup
+
+% The TRIPOD+AI checklist is submitted as a separate file (tripod_checklist.tex).
+% Order chosen for page packing (checked by build); numbers follow this order. Order changed 2026-11-20 (tab_ext_sens first, tab_dedup after tab_tuning_merged) to keep 6 pages with the added Supplementary Methods text; changed again 2026-11-20 (Deep Review batch 2: tab_cohort_merged third, supp_related5 fifteenth) for the same reason.
+\input{tab_ext_sens}
+\input{tab_cohort_merged}
+\input{tab_ablation_summary}
+\input{tab_contrasts}
+\input{tab_search}
+\input{tab_ext_cohorts_merged}
+\input{tab_tuning_merged}
+\input{tab_dedup}
+\input{tab_timing_slim}
+\input{tab_alpha}
+\input{tab_lag_drift}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{floats/fig_discrimination}
+\caption{(a) Reliability of the three models, MIMIC-IV-ED test period (primary outcome): observed rate against mean predicted risk by decile, with the patient-cluster bootstrap 95\% interval. (b) AUROC with 95\% interval at both sites, direct ICU admission. MIMIC-IV-ED and MC-MED, retrospective single-center proxies.}
+\label{fig:disc}
+\end{figure}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{floats/fig_coverage_curve}
+\caption{Coverage against the nominal level $1-\alpha$ at MC-MED\posthoc{} (direct ICU admission) for the arms of main Table~\ref{M-tab:conformal} panel B: static sets calibrated on MIMIC-IV-ED, sets recalibrated on a random 20\% of MC-MED patients, and online methods. (a) All visits. (b) Visits with the outcome. Dashed line: coverage equals the level; mean and SD over five seeds; bands: patient-cluster bootstrap 95\% interval, static and recalibrated arms only (not valid for online arms, whose sets depend on the earlier stream). Primary-model curves: main Fig.~\ref{M-fig:cov}. MC-MED, retrospective single-center proxy.}
+\label{fig:coverage-curve}
+\end{figure}
+\input{tab_ext_blocks}
+\input{tab_added_scoring}
+\input{tab_recal}
+\input{tab_outcomes}
+\input{tab_recording}
+\input{supp_related5}
+\input{tab_shortcuts_arrival}
+
+\end{document}

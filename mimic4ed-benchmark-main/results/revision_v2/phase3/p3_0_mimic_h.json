@@ -1,0 +1,160 @@
+{
+  "horizon_h": 24.0,
+  "icu_unit_list_first_careunit_literal": [
+    "Cardiac Vascular Intensive Care Unit (CVICU)",
+    "Coronary Care Unit (CCU)",
+    "Intensive Care Unit (ICU)",
+    "Med/Surg",
+    "Medical Intensive Care Unit (MICU)",
+    "Medical/Surgical Intensive Care Unit (MICU/SICU)",
+    "Medicine",
+    "Medicine/Cardiology Intermediate",
+    "Neuro Intermediate",
+    "Neuro Stepdown",
+    "Neuro Surgical Intensive Care Unit (Neuro SICU)",
+    "Neurology",
+    "PACU",
+    "Surgery/Trauma",
+    "Surgery/Vascular/Intermediate",
+    "Surgical Intensive Care Unit (SICU)",
+    "Trauma SICU (TSICU)"
+  ],
+  "icu_units_used_rule_T": [
+    "Cardiac Vascular Intensive Care Unit (CVICU)",
+    "Coronary Care Unit (CCU)",
+    "Intensive Care Unit (ICU)",
+    "Medical Intensive Care Unit (MICU)",
+    "Medical/Surgical Intensive Care Unit (MICU/SICU)",
+    "Neuro Surgical Intensive Care Unit (Neuro SICU)",
+    "Surgical Intensive Care Unit (SICU)",
+    "Trauma SICU (TSICU)"
+  ],
+  "direct_icu_under_literal_list_not_used": 81396,
+  "cohort_stays_paper_h2_eligible": 343153,
+  "hadm_missing": 172108,
+  "hadm_with_transfer_rows": 170616,
+  "rule_T": {
+    "stays_with_a_first_inpatient_row": 171045,
+    "first_unit_unknown_or_empty_not_direct": 0,
+    "first_unit_known_non_icu_not_direct": 155291,
+    "direct_icu": 15754
+  },
+  "rule_F": {
+    "direct_icu": 16506,
+    "icu_intime_before_ed_outtime": 0,
+    "icu_intime_before_ed_intime_excluded_inconsistent": 0
+  },
+  "benchmark_icu_transfer_12h_positives_in_cohort": 19246,
+  "direct_T_and_F_agree": 340771,
+  "direct_T_not_F": 815,
+  "direct_F_not_T": 1567,
+  "admit_le_L_among_direct_T_excluded_from_H_primary": 3271,
+  "paper_primary_y_positives_in_cohort": 19828,
+  "roles": {
+    "fit": {
+      "stays_paper_eligible": 220384,
+      "stays_H_eligible": 218561,
+      "H_T_positives": 7284,
+      "H_T_prevalence": 0.033327080311675,
+      "H_F_positives": 7209,
+      "H_T_icu_arrival_positives": 7005,
+      "H_benchmark_rule_positives": 8899,
+      "H_T_departure_positives": 9107,
+      "paper_primary_positives": 11132
+    },
+    "val": {
+      "stays_paper_eligible": 22070,
+      "stays_H_eligible": 21853,
+      "H_T_positives": 837,
+      "H_T_prevalence": 0.038301377385256026,
+      "H_F_positives": 834,
+      "H_T_icu_arrival_positives": 813,
+      "H_benchmark_rule_positives": 1005,
+      "H_T_departure_positives": 1053,
+      "paper_primary_positives": 1266
+    },
+    "cs": {
+      "stays_paper_eligible": 11108,
+      "stays_H_eligible": 11021,
+      "H_T_positives": 400,
+      "H_T_prevalence": 0.03629434715543054,
+      "H_F_positives": 393,
+      "H_T_icu_arrival_positives": 383,
+      "H_benchmark_rule_positives": 461,
+      "H_T_departure_positives": 486,
+      "paper_primary_positives": 568
+    },
+    "fc": {
+      "stays_paper_eligible": 11099,
+      "stays_H_eligible": 10998,
+      "H_T_positives": 518,
+      "H_T_prevalence": 0.04709947263138752,
+      "H_F_positives": 551,
+      "H_T_icu_arrival_positives": 502,
+      "H_benchmark_rule_positives": 655,
+      "H_T_departure_positives": 619,
+      "paper_primary_positives": 774
+    },
+    "test": {
+      "stays_paper_eligible": 78492,
+      "stays_H_eligible": 77449,
+      "H_T_positives": 3434,
+      "H_T_prevalence": 0.04433885524667846,
+      "H_F_positives": 4151,
+      "H_T_icu_arrival_positives": 3322,
+      "H_benchmark_rule_positives": 4911,
+      "H_T_departure_positives": 4477,
+      "paper_primary_positives": 6088
+    },
+    "ALL": {
+      "stays_paper_eligible": 343153,
+      "stays_H_eligible": 339882,
+      "H_T_positives": 12473,
+      "H_T_prevalence": 0.03669803049293578,
+      "H_F_positives": 13138,
+      "H_T_icu_arrival_positives": 12025,
+      "H_benchmark_rule_positives": 15931,
+      "H_T_departure_positives": 15742,
+      "paper_primary_positives": 19828
+    }
+  },
+  "comparability_H_T_positives_all_roles": {
+    "n": 12473,
+    "hours_arrival_to_admit_order": {
+      "0.05": 2.1666666666666665,
+      "0.25": 2.9,
+      "0.5": 4.066666666666666,
+      "0.75": 5.983333333333333,
+      "0.95": 10.466666666666667
+    },
+    "esi_share": {
+      "1.0": 0.3368876773831476,
+      "2.0": 0.5451775835805339,
+      "3.0": 0.11729335364387077,
+      "4.0": 0.000641385392447687
+    },
+    "age_quantiles": {
+      "0.05": 29.0,
+      "0.25": 54.0,
+      "0.5": 66.0,
+      "0.75": 79.0,
+      "0.95": 91.0
+    }
+  },
+  "event_time_distributions_direct_T": {
+    "admittime_minus_ed_outtime_h": {
+      "0.05": -3.0166666666666666,
+      "0.25": -1.8,
+      "0.5": -1.2833333333333334,
+      "0.75": -0.7833333333333333,
+      "0.95": -0.018333333333333333
+    },
+    "icu_intime_minus_admittime_h": {
+      "0.05": 0.021666666666666667,
+      "0.25": 0.8833333333333333,
+      "0.5": 1.3333333333333333,
+      "0.75": 1.8666666666666667,
+      "0.95": 3.25
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "n_stays": 343153,
+  "by_period": {
+    "test": {
+      "stays": 78492,
+      "any_ed_row_by_L_share": 0.9991718901289304,
+      "copy_by_L_share": 0.9526575956785405,
+      "genuine_row_by_L_share": 0.35049431789226926,
+      "genuine_rows_by_L_median": 0.0,
+      "genuine_rows_by_L_median_among_stays_with_one": 1.0
+    },
+    "train": {
+      "stays": 264661,
+      "any_ed_row_by_L_share": 0.582099364847862,
+      "copy_by_L_share": 0.33644171222809555,
+      "genuine_row_by_L_share": 0.351921892534223,
+      "genuine_rows_by_L_median": 0.0,
+      "genuine_rows_by_L_median_among_stays_with_one": 1.0
+    }
+  },
+  "by_year": {
+    "2008": {
+      "stays": 1,
+      "any_ed_row_by_L_share": 0.0,
+      "copy_by_L_share": 0.0,
+      "genuine_row_by_L_share": 0.0,
+      "genuine_rows_by_L_median": 0.0,
+      "genuine_rows_by_L_median_among_stays_with_one": null
+    },
+    "2009": {
+      "stays": 1154,
+      "any_ed_row_by_L_share": 0.35528596187175043,
+      "copy_by_L_share": 0.018197573656845753,
+      "genuine_row_by_L_share": 0.34055459272097055,
+      "genuine_rows_by_L_median": 0.0,
+      "genuine_rows_by_L_median_among_stays_with_one": 1.0
+    },
+    "2010": {
+      "stays": 5166,
+      "any_ed_row_by_L_share": 0.3797909407665505,
+      "copy_by_L_share": 0.017034456058846303,
+      "genuine_row_by_L_share": 0.3681765389082462,
+      "genuine_rows_by_L_median": 0.0,
+      "genuine_rows_by_L_median_among_stays_with_one": 1.0
+    },
+    "2011": {
+      "stays": 56133,
+      "any_ed_row_by_L_share": 0.3803110469777136,
+      "copy_by_L_share": 0.015837386207756578,
+      "genuine_row_by_L_share": 0.3689451837599986,
+      "genuine_rows_by_L_median": 0.0,
+      "genuine_rows_by_L_median_among_stays_with_one": 1.0
+    },
+    "2012": {
+      "stays": 28510,
+      "any_ed_row_by_L_share": 0.38831988775868115,
+      "copy_by_L_share": 0.014801823921431078,
+      "genuine_row_by_L_share": 0.37793756576639775,
+      "genuine_rows_by_L_median": 0.0,
+      "genuine_rows_by_L_median_among_stays_with_one": 1.0
+    },
+    "2013": {
+      "stays": 25732,
+      "any_ed_row_by_L_share": 0.4259676667184828,
+      "copy_by_L_share": 0.09859319135706514,
+      "genuine_row_by_L_share": 0.3563267526814861,
+      "genuine_rows_by_L_median": 0.0,
+      "genuine_rows_by_L_median_among_stays_with_one": 1.0
+    },
+    "2014": {
+      "stays": 87398,
+      "any_ed_row_by_L_share": 0.6320053090459736,
+      "copy_by_L_share": 0.4222522254513833,
+      "genuine_row_by_L_share": 0.3432115151376462,
+      "genuine_rows_by_L_median": 0.0,
+      "genuine_rows_by_L_median_among_stays_with_one": 1.0
+    },
+    "2015": {
+      "stays": 33047,
+      "any_ed_row_by_L_share": 0.7895119072835658,
+      "copy_by_L_share": 0.6671709988803824,
+      "genuine_row_by_L_share": 0.3370653917148304,
+      "genuine_rows_by_L_median": 0.0,
+      "genuine_rows_by_L_median_among_stays_with_one": 1.0
+    },
+    "2016": {
+      "stays": 27520,
+      "any_ed_row_by_L_share": 0.9803779069767442,
+      "copy_by_L_share": 0.9496366279069768,
+      "genuine_row_by_L_share": 0.32906976744186045,
+      "genuine_rows_by_L_median": 0.0,
+      "genuine_rows_by_L_median_among_stays_with_one": 1.0
+    },
+    "2017": {
+      "stays": 64243,
+      "any_ed_row_by_L_share": 0.9990504802079604,
+      "copy_by_L_share": 0.9489749856015441,
+      "genuine_row_by_L_share": 0.3535638123997945,
+      "genuine_rows_by_L_median": 0.0,
+      "genuine_rows_by_L_median_among_stays_with_one": 1.0
+    },
+    "2018": {
+      "stays": 9570,
+      "any_ed_row_by_L_share": 0.9996865203761756,
+      "copy_by_L_share": 0.9694879832810868,
+      "genuine_row_by_L_share": 0.34367816091954023,
+      "genuine_rows_by_L_median": 0.0,
+      "genuine_rows_by_L_median_among_stays_with_one": 1.0
+    },
+    "2019": {
+      "stays": 3987,
+      "any_ed_row_by_L_share": 0.999749184850765,
+      "copy_by_L_share": 0.9701529972410333,
+      "genuine_row_by_L_share": 0.3227990970654628,
+      "genuine_rows_by_L_median": 0.0,
+      "genuine_rows_by_L_median_among_stays_with_one": 1.0
+    },
+    "2020": {
+      "stays": 692,
+      "any_ed_row_by_L_share": 1.0,
+      "copy_by_L_share": 0.9609826589595376,
+      "genuine_row_by_L_share": 0.319364161849711,
+      "genuine_rows_by_L_median": 0.0,
+      "genuine_rows_by_L_median_among_stays_with_one": 1.0
+    }
+  }
+}

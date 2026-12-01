@@ -1,0 +1,258 @@
+{
+  "alpha": 0.1,
+  "seeds": [
+    42,
+    123,
+    7,
+    456,
+    789
+  ],
+  "n_test": 78492,
+  "per_seed": {
+    "42": {
+      "static_lac": {
+        "ppv": 0.9015151515151515,
+        "sensitivity": 0.05863994743758213,
+        "false_alarms_per_100": 0.04968659226417979,
+        "same_sensitivity_threshold_ppv": 0.9015151515151515,
+        "ppv_minus_plain": 0.0
+      },
+      "static_mondrian_lac": {
+        "ppv": 0.3949357520786092,
+        "sensitivity": 0.6865965834428384,
+        "false_alarms_per_100": 8.158793252815574,
+        "same_sensitivity_threshold_ppv": 0.39497307001795334,
+        "ppv_minus_plain": -3.7317939344139184e-05
+      },
+      "mondrian_eci": {
+        "ppv": 0.3724137931034483,
+        "sensitivity": 0.709592641261498,
+        "false_alarms_per_100": 9.274830555980227,
+        "same_sensitivity_threshold_ppv": 0.37496745074212307,
+        "ppv_minus_plain": -0.0025536576386747667
+      },
+      "mondrian_recal_w10k": {
+        "ppv": 0.3744038845053325,
+        "sensitivity": 0.7092641261498029,
+        "false_alarms_per_100": 9.192019568873262,
+        "same_sensitivity_threshold_ppv": 0.3750868658790827,
+        "ppv_minus_plain": -0.0006829813737501689
+      }
+    },
+    "123": {
+      "static_lac": {
+        "ppv": 0.8791732909379968,
+        "sensitivity": 0.09083442838370565,
+        "false_alarms_per_100": 0.09682515415583753,
+        "same_sensitivity_threshold_ppv": 0.8791732909379968,
+        "ppv_minus_plain": 0.0
+      },
+      "static_mondrian_lac": {
+        "ppv": 0.38814214693426624,
+        "sensitivity": 0.6925098554533509,
+        "false_alarms_per_100": 8.467104927890741,
+        "same_sensitivity_threshold_ppv": 0.38814214693426624,
+        "ppv_minus_plain": 0.0
+      },
+      "mondrian_eci": {
+        "ppv": 0.37302763490541363,
+        "sensitivity": 0.7028580814717477,
+        "false_alarms_per_100": 9.162717219589258,
+        "same_sensitivity_threshold_ppv": 0.38093118490162914,
+        "ppv_minus_plain": -0.007903549996215509
+      },
+      "mondrian_recal_w10k": {
+        "ppv": 0.37457729992196304,
+        "sensitivity": 0.709592641261498,
+        "false_alarms_per_100": 9.189471538500738,
+        "same_sensitivity_threshold_ppv": 0.3757828810020877,
+        "ppv_minus_plain": -0.0012055810801246403
+      }
+    },
+    "7": {
+      "static_lac": {
+        "ppv": 0.8958904109589041,
+        "sensitivity": 0.05371222076215506,
+        "false_alarms_per_100": 0.04841257707791877,
+        "same_sensitivity_threshold_ppv": 0.8958904109589041,
+        "ppv_minus_plain": 0.0
+      },
+      "static_mondrian_lac": {
+        "ppv": 0.3799212598425197,
+        "sensitivity": 0.6974375821287779,
+        "false_alarms_per_100": 8.82892524078887,
+        "same_sensitivity_threshold_ppv": 0.3799212598425197,
+        "ppv_minus_plain": 0.0
+      },
+      "mondrian_eci": {
+        "ppv": 0.37154768108389785,
+        "sensitivity": 0.7026938239159002,
+        "false_alarms_per_100": 9.218773887784742,
+        "same_sensitivity_threshold_ppv": 0.377348504895475,
+        "ppv_minus_plain": -0.005800823811577149
+      },
+      "mondrian_recal_w10k": {
+        "ppv": 0.37409884478415706,
+        "sensitivity": 0.7074572930354797,
+        "false_alarms_per_100": 9.180553432196913,
+        "same_sensitivity_threshold_ppv": 0.3752068995557104,
+        "ppv_minus_plain": -0.0011080547715533462
+      }
+    },
+    "456": {
+      "static_lac": {
+        "ppv": 0.9308176100628931,
+        "sensitivity": 0.04862023653088042,
+        "false_alarms_per_100": 0.028028334097742445,
+        "same_sensitivity_threshold_ppv": 0.9308176100628931,
+        "ppv_minus_plain": 0.0
+      },
+      "static_mondrian_lac": {
+        "ppv": 0.3863615644087884,
+        "sensitivity": 0.6961235216819974,
+        "false_alarms_per_100": 8.575396218722927,
+        "same_sensitivity_threshold_ppv": 0.3863967906637491,
+        "ppv_minus_plain": -3.522625496071852e-05
+      },
+      "mondrian_eci": {
+        "ppv": 0.37124706291880605,
+        "sensitivity": 0.7007227332457293,
+        "false_alarms_per_100": 9.204759720735872,
+        "same_sensitivity_threshold_ppv": 0.3840129624628679,
+        "ppv_minus_plain": -0.012765899544061876
+      },
+      "mondrian_recal_w10k": {
+        "ppv": 0.37551055879030154,
+        "sensitivity": 0.7097568988173456,
+        "false_alarms_per_100": 9.155073128471692,
+        "same_sensitivity_threshold_ppv": 0.37721518987341773,
+        "ppv_minus_plain": -0.0017046310831161926
+      }
+    },
+    "789": {
+      "static_lac": {
+        "ppv": 0.8822393822393823,
+        "sensitivity": 0.07506570302233903,
+        "false_alarms_per_100": 0.07771492636192223,
+        "same_sensitivity_threshold_ppv": 0.8822393822393823,
+        "ppv_minus_plain": 0.0
+      },
+      "static_mondrian_lac": {
+        "ppv": 0.38126342161775234,
+        "sensitivity": 0.6999014454664915,
+        "false_alarms_per_100": 8.809815012994955,
+        "same_sensitivity_threshold_ppv": 0.3812975391498881,
+        "ppv_minus_plain": -3.411753213578006e-05
+      },
+      "mondrian_eci": {
+        "ppv": 0.3721677228926122,
+        "sensitivity": 0.7041721419185283,
+        "false_alarms_per_100": 9.213677827039698,
+        "same_sensitivity_threshold_ppv": 0.37837599293909974,
+        "ppv_minus_plain": -0.006208270046487552
+      },
+      "mondrian_recal_w10k": {
+        "ppv": 0.3741082303810684,
+        "sensitivity": 0.7063074901445466,
+        "false_alarms_per_100": 9.165265249961779,
+        "same_sensitivity_threshold_ppv": 0.37663133923097136,
+        "ppv_minus_plain": -0.0025231088499029775
+      }
+    }
+  },
+  "summary_over_seeds": {
+    "static_lac": {
+      "ppv": {
+        "mean": 0.8979271691428655,
+        "std": 0.02059500977767275
+      },
+      "sensitivity": {
+        "mean": 0.06537450722733247,
+        "std": 0.017350761286997363
+      },
+      "same_sensitivity_threshold_ppv": {
+        "mean": 0.8979271691428655,
+        "std": 0.02059500977767275
+      },
+      "false_alarms_per_100": {
+        "mean": 0.060133516791520146,
+        "std": 0.027076944208161046
+      },
+      "ppv_minus_plain": {
+        "mean": 0.0,
+        "std": 0.0,
+        "max_abs_over_seeds": 0.0
+      }
+    },
+    "static_mondrian_lac": {
+      "ppv": {
+        "mean": 0.38612482897638717,
+        "std": 0.005997406373313966
+      },
+      "sensitivity": {
+        "mean": 0.6945137976346912,
+        "std": 0.005168765356970442
+      },
+      "same_sensitivity_threshold_ppv": {
+        "mean": 0.3861461613216753,
+        "std": 0.006004573801593819
+      },
+      "false_alarms_per_100": {
+        "mean": 8.568006930642614,
+        "std": 0.2757903021857818
+      },
+      "ppv_minus_plain": {
+        "mean": -2.1332345288127553e-05,
+        "std": 1.9507555312153376e-05,
+        "max_abs_over_seeds": 3.7317939344139184e-05
+      }
+    },
+    "mondrian_eci": {
+      "ppv": {
+        "mean": 0.3720807789808356,
+        "std": 0.0007060930589108899
+      },
+      "sensitivity": {
+        "mean": 0.7040078843626807,
+        "std": 0.003356244537073339
+      },
+      "same_sensitivity_threshold_ppv": {
+        "mean": 0.379127219188239,
+        "std": 0.003469748498762177
+      },
+      "false_alarms_per_100": {
+        "mean": 9.21495184222596,
+        "std": 0.04010619232201267
+      },
+      "ppv_minus_plain": {
+        "mean": -0.007046440207403371,
+        "std": 0.0037378482087907236,
+        "max_abs_over_seeds": 0.012765899544061876
+      }
+    },
+    "mondrian_recal_w10k": {
+      "ppv": {
+        "mean": 0.3745397636765645,
+        "std": 0.0005794276759338833
+      },
+      "sensitivity": {
+        "mean": 0.7084756898817346,
+        "std": 0.0015206027346955533
+      },
+      "same_sensitivity_threshold_ppv": {
+        "mean": 0.375984635108254,
+        "std": 0.0009197904856948295
+      },
+      "false_alarms_per_100": {
+        "mean": 9.176476583600877,
+        "std": 0.015897136785725036
+      },
+      "ppv_minus_plain": {
+        "mean": -0.0014448714316894651,
+        "std": 0.0007037849106490362,
+        "max_abs_over_seeds": 0.0025231088499029775
+      }
+    }
+  },
+  "note": "seed 42 reproduces p2_23_pr_operating_points.json to 1e-9; online methods from the stored suite run of each seed"
+}

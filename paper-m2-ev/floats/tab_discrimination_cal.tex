@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{Discrimination and Calibration at the Two-Hour Landmark}
+\label{tab:discrimination}
+\begin{tabular}{lccccccc}
+\toprule
+Model & AUROC & Seed SD & 95\% CI & AUPRC & Sec. & Slope & Int. \\
+\midrule
+\multicolumn{8}{l}{\emph{2-hour landmark}} \\
+Logistic regression & 0.896 & -- & [0.891, 0.900] & 0.531 & 0.895 & 1.06 & 0.58 \\
+Timing-aware trees & 0.905 & 0.0002 & [0.901, 0.909] & 0.563 & 0.904 & 0.99 & 0.34 \\
+Temporal-Only GRU-D & 0.879 & 0.0008 & [0.874, 0.884] & 0.532 & 0.875 & 1.06 & 0.36 \\
+Hybrid GRU-D, frozen encoder & 0.903 & 0.0002 & [0.898, 0.907] & 0.555 & 0.901 & 1.01 & 0.36 \\
+Hybrid GRU-D, end to end & 0.902 & 0.0005 & [0.897, 0.906] & 0.552 & 0.900 & 1.04 & 0.42 \\
+NEWS2 (five parameters) & 0.669 & -- & [0.661, 0.677] & -- & -- & -- & -- \\
+\midrule
+\multicolumn{8}{l}{\emph{Arrival (triage) landmark}} \\
+Logistic regression & 0.878 & -- & [0.874, 0.882] & 0.432 & 0.879 & -- & -- \\
+Gradient-boosted trees & 0.887 & 0.0003 & [0.883, 0.891] & 0.454 & 0.887 & -- & -- \\
+NEWS2 (five parameters) & 0.546 & -- & [0.538, 0.554] & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}{\footnotesize\raggedright\emph{Note.} Discrimination and calibration on the test period, primary outcome $Y_L$ (ICU admission or death within 24\,h of the landmark). AUROC: mean over five seeds with seed SD (none for logistic regression and NEWS2) and the patient-cluster bootstrap 95\% CI of the seed-averaged value. AUPRC: area under the precision--recall curve. Sec.: AUROC for the secondary outcome. Slope, Int.: calibration slope and intercept (mean over seeds; observed event rate 7.8\%). The primary model is Hybrid GRU-D trained end to end. MIMIC-IV-ED, retrospective single-center proxy.\par}
+\end{table*}

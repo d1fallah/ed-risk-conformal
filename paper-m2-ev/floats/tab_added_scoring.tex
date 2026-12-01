@@ -1,0 +1,49 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Analyses\posthoc{} of the later period, mean over five seeds of the primary model (Hybrid GRU-D) at $\alpha = 0.10$. A: test stays (patients in brackets) by recovered calendar year; A2: the AUROC with the patient-cluster bootstrap interval for the two largest groups. The recovered year is the earliest year consistent with the anchor-year group and the true year is up to two years later, so stays of 2019 or later are later than every training stay; AUROC of Hybrid GRU-D, the timing-aware trees and logistic regression; coverage and class-1 coverage of static sets calibrated as in the main analysis. B: coverage on the full test period when the final-calibration set keeps one randomly chosen stay per patient (One; mean over 20 draws), against the full calibration set (Full); the rows marked test: one stay per patient also keep one randomly chosen stay per patient of the test set, so that the estimate is at the level of the patient (calibration and test patients are disjoint by construction of the split). C: AUROC for direct ICU admission of Hybrid GRU-D from the primary-label fit and from a refit on the external outcome, mean over five seeds; Change: refit minus primary-label fit. D: the wide tuning grid of Table~\ref{tab:tuning} extended by a lower learning rate (same tuning seeds, early stopping and selection rule); the configuration is selected over all fifteen by mean validation AUROC, and nothing is refitted unless a configuration at the lowest rate wins. MIMIC-IV-ED and MC-MED, retrospective single-center proxies.}
+\label{tab:added-scoring}
+\begin{tabular}{lrrccccccc}
+\toprule
+\multicolumn{10}{l}{\emph{A. Test stays by recovered year}} \\
+ & & & \multicolumn{3}{c}{AUROC} & \multicolumn{2}{c}{Static LAC} & \multicolumn{2}{c}{Static Mondrian} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Year & Stays & Events & Hybrid & Trees & Logistic & Cov. & Class 1 & Cov. & Class 1 \\
+\midrule
+2017 & 64,243 (54,247) & 5,116 & 0.904 & 0.907 & 0.897 & 0.890 & 0.065 & 0.907 & 0.893 \\
+2018 & 9,570 (6,522) & 681 & 0.893 & 0.894 & 0.889 & 0.900 & 0.065 & 0.902 & 0.893 \\
+2019 or later & 4,679 (3,144) & 291 & 0.894 & 0.896 & 0.891 & 0.907 & 0.067 & 0.906 & 0.898 \\
+\midrule
+All test stays & 78,492 (57,920) & 6,088 & 0.902 & 0.905 & 0.896 & 0.892 & 0.065 & 0.906 & 0.893 \\
+\midrule
+\multicolumn{10}{l}{\emph{A2. AUROC [patient-cluster bootstrap 95\% interval of the seed-averaged score]}} \\
+2019 or later & & & 0.894 [0.876, 0.915] & 0.896 [0.877, 0.915] & 0.891 [0.871, 0.910] & & & & \\
+All test stays & & & 0.902 [0.898, 0.907] & 0.905 [0.901, 0.910] & 0.896 [0.891, 0.901] & & & & \\
+\midrule
+\multicolumn{10}{l}{\emph{B. One stay per patient in the final-calibration set and in the test set}} \\
+ & \multicolumn{2}{c}{Coverage} & \multicolumn{2}{c}{Class-1 coverage} & \multicolumn{2}{c}{Set size} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & Full & One & Full & One & Full & One \\
+\midrule
+Static LAC (marginal) & 0.892 & 0.885 & 0.065 & 0.053 & 0.93 & 0.92 \\
+Static Mondrian-LAC & 0.906 & 0.900 & 0.893 & 0.903 & 1.19 & 1.20 \\
+Static LAC (marginal), test: one stay per patient & 0.892 & 0.885 & 0.068 & 0.056 & 0.93 & 0.92 \\
+Static Mondrian-LAC, test: one stay per patient & 0.908 & 0.902 & 0.902 & 0.912 & 1.18 & 1.19 \\
+\midrule
+\multicolumn{10}{l}{\emph{C. Hybrid GRU-D refitted on the external outcome (direct ICU admission); AUROC for that outcome}} \\
+ & \multicolumn{2}{c}{Primary-label fit} & \multicolumn{2}{c}{Refit on external outcome} & \multicolumn{3}{c}{Change [95\% CI]} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+MIMIC-IV-ED test & \multicolumn{2}{c}{0.909} & \multicolumn{2}{c}{0.908} & \multicolumn{3}{c}{\ensuremath{-}0.0017 [\ensuremath{-}0.0023, \ensuremath{-}0.0010]} \\
+MC-MED & \multicolumn{2}{c}{0.864} & \multicolumn{2}{c}{0.858} & \multicolumn{3}{c}{\ensuremath{-}0.0053 [\ensuremath{-}0.0064, \ensuremath{-}0.0043]} \\
+\midrule
+\multicolumn{10}{l}{\emph{D. Hybrid GRU-D tuning: mean validation AUROC over the tuning seeds, by hidden size and learning rate (selected configuration in bold)}} \\
+ & \multicolumn{5}{c}{Learning rate} \\
+\cmidrule(lr){2-6}
+Hidden & 0.01 & 0.003 & 0.001 & 0.0003 & 0.0001 \\
+\midrule
+32 & 0.8969 & 0.8991 & 0.9001 & 0.9005 & 0.9000 \\
+64 & 0.8965 & 0.8996 & 0.9002 & \textbf{0.9005} & 0.8999 \\
+128 & 0.8971 & 0.8992 & 0.9002 & 0.9005 & 0.8998 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,22 @@
+% Side-by-side comparison with the five closely related studies of Section II. Read from the full texts on 2026-10-07 (Xie, Lopez Alcaraz, Keoliya); Wei and Zhou and Abdulai et al. from the abstract only.
+% Reference numbers come from main.aux (labels cite:<key> exported by main.tex).
+\providecommand{\mc}[1]{[\ref{M-cite:#1}]}
+\begin{table*}[t]
+\centering
+\caption{Comparison with the five closely related studies. Entries summarize what each study reports; Wei and Zhou and Abdulai et al. are summarized from the abstract only. ``--'': not reported there. Our numbers are those of the main text. MIMIC-IV-ED and MC-MED, retrospective single-center proxies.}
+\label{tab:related5}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{tabular}{@{}L{1.9cm}L{2.7cm}L{2.2cm}L{3.2cm}L{3.0cm}L{4.4cm}@{}}
+\toprule
+Study & Data and setting & Prediction time & Inputs and prediction time & Uncertainty of predictions & Relation to this study \\
+\midrule
+Xie et al. \mc{xie2022mimic4ed} & MIMIC-IV-ED, ED visits & Triage; disposition for return visits & Pipeline also provides vital signs charted during the stay; not assessed & None & Whole-stay vital-sign extraction makes the end-of-stay task possible; we quantify what workflow quantities add to arrival information (\RVIncWorkOverArrU{}). \\
+Wei and Zhou \mc{wei2026predictiontime} & MIMIC-IV-ED and MIMIC-IV, admission against discharge home; single-center internal evaluation & Landmark two hours after arrival & Text, laboratory values and clinical variables; multimodal fusion and gradient-boosted trees & -- & Trees matched the fusion model and architectural superiority was not established; we use the same landmark for the 24-hour intensive care or death outcome, and add workflow-shortcut quantification, conformal sets, and MC-MED. \\
+Keoliya et al. \mc{keoliya2025carebench} (CAREBench) & MC-MED (ED), MIMIC-IV, EHRShot & Reference time with a task-specific horizon & Length of observed history matched between classes & None & Matching prevents a duration cue without measuring it; we measure the increment on the end-of-stay task and the benefit of timing features at the landmark. \\
+Lopez Alcaraz et al. \mc{alcaraz2025mdsed} & MIMIC-IV-ED with ECG waveforms and laboratory values; single center & Triage and a 1.5\,h collection window & Restricted to the window by design & None & We use routine nurse-charted vital signs, a chronological split, and a second hospital, and measure whether timing features transfer. \\
+Abdulai et al. \mc{abdulai2025idontknow} & ED visits, three hospitals & Triage (disposition) & -- & Conformal with abstention, static & Static marginal sets; we report class-1 coverage (\RVSetCovOneStaticLac{} for static LAC sets, \RVSetCovOneMondEci{} for Mondrian-ECI), the PPV of the singleton against a plain threshold, and online Mondrian-ECI across sites. \\
+\bottomrule
+\end{tabular}
+\end{table*}
