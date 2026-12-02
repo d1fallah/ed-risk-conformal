@@ -6,14 +6,18 @@ static, adaptive, class-conditional, and periodically recalibrated conformal pre
 second department. MIMIC-IV-ED is the development data (chronological, patient-level split) and MC-MED the external data.
 The study is Module 2 of the SihhaDZ research project.
 
-**For reviewers.** [Supplementary Material (PDF)](paper-m2-ev/supplement.pdf) and [TRIPOD+AI checklist (PDF)](paper-m2-ev/tripod_checklist.pdf).
+**For reviewers.** [Supplementary Material (PDF)](paper-m2-ev/supplement.pdf) and [TRIPOD+AI checklist (PDF)](paper-m2-ev/tripod_checklist.pdf). Both are prebuilt PDFs.
 
-**Current artifacts.** `paper-m2-ev/` holds the current submission artifacts; `paper-m2-rev/` is kept only for legacy v2 script compatibility (`gen_assets_v2*.py`, `verify_assets_v2.py`).
+The submission verifier is `mimic4ed-benchmark-main/src/revision_v2/paper_v2/verify_assets_v3.py`. It replays every recorded value
+against the frozen evidence and needs the withheld inputs described under Reproducing.
+
+**Current artifacts.** `paper-m2-ev/` holds the current submission artifacts: the supplement and the TRIPOD+AI checklist as prebuilt PDFs with their LaTeX sources, the number macros, and the generated tables.
 
 **Status.** The manuscript is being prepared for submission to the IEEE Journal of Biomedical and Health Informatics. A citation
 entry will be added here once a preprint or article exists. The LaTeX sources of the supplement, the number macros and the generated
-tables are in `paper-m2-ev/`; the main-text prose (`main.tex`, `sections/00_*` to `06_*`) is withheld until acceptance, so
-`build_local.sh` and the manuscript-level checks of `verify_assets_v3.py` need it and cannot run from this repository alone.
+tables are in `paper-m2-ev/`. The main-manuscript LaTeX sources (`main.tex`, `sections/00_*` to `06_*`) are withheld during peer
+review, and `main.aux` is not shipped. `build_local.sh` and the manuscript-level checks of `verify_assets_v3.py` need these sources,
+so they cannot run from this repository alone.
 
 ## What the study asks
 
@@ -52,7 +56,7 @@ This README quotes one number, the workflow increment, which comes from them. In
   or updated online.
 
 An earlier version of this README described ECI as the primary contribution and claimed tighter intervals. The pre-specified
-comparisons did not support that claim, and the dossier records the retraction.
+comparisons did not support that claim (see `mimic4ed-benchmark-main/M2_ECI_vs_Recalibration_PreRegistration.md` and `mimic4ed-benchmark-main/data/m2_v2_eci_vs_recalibration_verdict.json`).
 
 ## Repository layout
 
@@ -61,18 +65,17 @@ comparisons did not support that claim, and the dossier records the retraction.
 ├── README.md
 ├── LICENSE                         # GNU General Public License v3.0
 ├── module2_provenance.md           # vendored-baseline provenance, with pinned commits
-├── paper-m2-ev/                    # supplement and TRIPOD+AI checklist (PDF and LaTeX), number macros, generated tables
+├── paper-m2-ev/                    # prebuilt supplement.pdf and tripod_checklist.pdf, their LaTeX sources, number macros, generated tables (main-manuscript sources withheld)
 └── mimic4ed-benchmark-main/        # the baseline workspace; all study work lives here
     ├── Benchmark_scripts/          # cohort building, models, conformal analyses (m2_*.py), run scripts (*.sh)
     ├── src/                        # evidence pipeline: tables, number macros, figure provenance, verification
-    │   └── revision_v2/            # landmark, conformal and external-evaluation analyses; paper_v2/ holds gen_assets_v*.py and verify_assets_v*.py
+    │   └── revision_v2/            # landmark, conformal and external-evaluation analyses; paper_v2/ holds gen_assets_v*.py and verify_assets_v3.py (the submission verifier)
     ├── experiments/                # single-command reproduction entry point
     ├── configs/                    # frozen run configuration
+    ├── data/                       # aggregate result files only; no patient-level records
     ├── paper_assets/               # created locally by the scripts below (tables, figures, provenance); not tracked here
-    ├── paper_assets_v2/, paper_assets_v3/   # figures and provenance records behind every number of the 2026 draft
-    ├── results/                    # evidence manifest (hashes of every artifact behind a reported value)
-    ├── track_b/                    # deployment runtime (ONNX serving, recalibration, NEWS2 fallback), code only
-    ├── M2_Findings_Dossier.md      # results, each claim traced to a stored file
+    ├── paper_assets_v2/, paper_assets_v3/   # provenance records behind every number of the 2026 draft
+    ├── results/                    # evidence manifest and frozen evidence (SHA-256 of every artifact behind a reported value)
     ├── M2_Hybrid_Deviation_Log.md  # every protocol deviation, with reason and effect
     ├── M2_*PreRegistration.md, M2_Revision_PreSpecification.md   # analyses fixed before they were run
     └── M2_Outcome_Definition_Gate.md                              # outcome, cohort, and split definition
@@ -99,9 +102,10 @@ The external evaluation uses MC-MED version 1.0.1, also a credentialed PhysioNet
 No MC-MED file or row-level output is in this repository, and the evidence files derived from MC-MED (`ph3_*.json`) are not
 tracked either.
 
-`mimic4ed-benchmark-main/data/` contains only aggregate result files (summary tables, bootstrap outputs, tuned
-configurations, fitted scaling constants). They let you regenerate every table and number macro in the paper without
-MIMIC access; they do not let you retrain models.
+`mimic4ed-benchmark-main/data/` contains strictly aggregate outputs and zero patient-level records: summary tables, block-level
+coverage summaries, bootstrap outputs, tuning traces, tuned configurations, and fitted scaling constants. A scripted check of
+every tracked CSV and JSON file found no identifier columns or keys (`subject_id`, `hadm_id`, `stay_id`) and no per-stay rows. The
+files let you regenerate every table and number macro in the paper without MIMIC access; they do not let you retrain models.
 
 ## Setup
 
@@ -144,14 +148,13 @@ From `mimic4ed-benchmark-main/src/revision_v2/paper_v2/`:
 
 ```bash
 python freeze_evidence_v2.py     # freezes the stored aggregate results into results/revision_v2/evidence/ with a SHA-256 manifest
-python gen_assets_v2.py          # number macros and tables of the MIMIC-IV-ED analyses (also gen_assets_v2_b.py to gen_assets_v2_e.py)
+python gen_assets_v2.py          # number macros and tables of the MIMIC-IV-ED analyses (also gen_assets_v2_b.py to gen_assets_v2_e.py); writes to a local paper-m2-rev/ folder that the script creates and that is not part of this repository
 python gen_assets_v3.py          # external-evaluation macros (paper-m2-ev/rv3_numbers.tex) and tables, each with a provenance record
 python compose_ev_floats.py      # merged, ablation-summary, and shortened-caption tables, copied cell by cell from the generated floats
-python verify_assets_v2.py       # replays every recorded value against the frozen evidence
-python verify_assets_v3.py       # the same with both macro files, and checks that the Abstract, Discussion, and Conclusion are supported
+python verify_assets_v3.py       # submission verifier: replays every recorded value against the frozen evidence (both macro files), checks every macro is defined, scans for typed numbers, and checks that the Abstract, Discussion, and Conclusion are supported
 ```
 
-`paper-m2-ev/build_local.sh` then builds `main.pdf` and `supplement.pdf`. The evidence behind `gen_assets_v3.py` and
+The prebuilt `supplement.pdf` and `tripod_checklist.pdf` are in `paper-m2-ev/`. `paper-m2-ev/build_local.sh` rebuilds them but needs the withheld main-manuscript sources (the supplement cross-references `main.aux`). The evidence behind `gen_assets_v3.py` and
 `verify_assets_v3.py` (`ph3_*.json`) comes from MC-MED and is not in this repository: regenerating it needs credentialed MC-MED
 access and the scripts in `results/revision_v2/phase3/`, so without it these two scripts cannot run.
 

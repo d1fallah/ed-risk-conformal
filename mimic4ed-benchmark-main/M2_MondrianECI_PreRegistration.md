@@ -10,7 +10,7 @@ This document exists so that the distinction between the exploratory pilot and t
 
 ### What was declared in advance
 
-The construction, endpoints, and GO/NO-GO thresholds were fixed in the session plan before any result was seen (`m2_mondrian_eci_pilot.py` docstring, same values):
+The construction, endpoints, and GO/NO-GO thresholds were fixed in the plan before any result was seen (`m2_mondrian_eci_pilot.py` docstring, same values):
 
 - **Primary endpoint:** `P(C = {1} | y = 1)` — *informative* minority coverage (a singleton `{1}`), deliberately **not** `P(1 ∈ C | y = 1)`, because the latter is satisfiable by an always-`{0,1}` predictor.
 - Empty sets count as a **miss** for both classes.

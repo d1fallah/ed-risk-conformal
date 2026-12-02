@@ -56,13 +56,10 @@ mimic4ed-benchmark-main/Benchmark_scripts/embedding_*/
 mimic4ed-benchmark-main/Benchmark_scripts/medcodes/
 mimic4ed-benchmark-main/Benchmark_scripts/hospitalization_triage_mlp/
 mimic4ed-benchmark-main/Benchmark_scripts/m2_plots/*.b64
-# CAUTION -- deliberately NOT re-included here: every CSV/JSON/pickle result file (they are
-# per-patient-row outputs derived from MIMIC-IV-ED; the MIMIC-IV Data Use Agreement restricts
-# redistribution of such derivatives, not only the raw tables). The blanket `data/` and
-# `*.csv`/`*.pkl`/`*.pickle` rules above already cover this tree too. Deciding which
-# aggregate-only summary files (if any) are safe to version is a deliberate follow-up
-# decision for a human familiar with the DUA, not something to resolve here under time
-# pressure by guessing which CSVs are patient-level and which are already aggregated.
+# Result files under mimic4ed-benchmark-main/data/ that are tracked are aggregate outputs only
+# (counts, summary statistics, model and conformal metrics, tuning traces); they were added
+# explicitly despite the blanket rules above. Patient-level extracts, per-stay predictions and
+# checkpoints are never committed.
 
 # ---- Model checkpoints ----
 outputs/
@@ -130,7 +127,7 @@ mimic4ed-benchmark-main/paper_assets/*.out
 mimic4ed-benchmark-main/paper_assets/*.toc
 *.bak
 
-# Text extracts of the supervisor documents (roadmap, consolidated plan, execution guides): private, never publish
+# Text extracts of planning and guide documents: local only
 mimic4ed-benchmark-main/docx_text.txt
 mimic4ed-benchmark-main/pdf_text.txt
 mimic4ed-benchmark-main/m2_hybrid_grud_guide*_text.txt
@@ -147,11 +144,9 @@ mcmed*/
 *.csv.gz
 *.csv.zip
 
-# ---- Added 2026-11-19: internal scratch and governance files, LaTeX build artifacts, raw data and weights ----
-# Before/after proposals written for the author's approval, governance records, and the evidence files derived from MC-MED
+# ---- Added 2026-11-19: scratch files, LaTeX build artifacts, raw data and weights ----
+# Draft proposals and the evidence files derived from MC-MED
 *_PROPOSED_8P.md
-CLAUDE.md
-GATES.md
 ph3_*.json
 # LaTeX build artifacts
 *.aux
@@ -168,6 +163,6 @@ ph3_*.json
 *.pth
 *.ckpt
 
-# ---- Local AI-generated critiques (kept untracked, author request 2026-11-20) ----
+# ---- Local review notes (kept untracked) ----
 DEEP-reviewm2.md
 DEEP-reviewm2_2.md

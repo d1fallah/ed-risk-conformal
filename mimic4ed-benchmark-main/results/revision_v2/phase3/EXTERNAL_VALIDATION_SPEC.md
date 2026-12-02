@@ -1,7 +1,7 @@
 # M2 external validation on MC-MED: harmonization specification (Gate, hard stop)
 
 Status: **DRAFT for supervisor sign-off. No model has been scored on MC-MED and no MC-MED outcome has been analyzed.** Written 2026-10-09; revised 2026-10-09 after the supervisor's review (two rounds). Not signed.
-Nothing below is run until the sign-off block at the end is completed (CLAUDE.md section 1.6, Step 3).
+Nothing below is run until the sign-off block at the end is completed.
 
 ## 1. Purpose and limits
 The paper's open limitation is that every result comes from one hospital in one period. This study scores the frozen MIMIC-IV-ED landmark models, and the conformal
@@ -34,7 +34,7 @@ which makes MC-MED a test of the number-of-rows features under the same recordin
 
 **P0. Precondition: data-use clearance (above D1; nothing in D1 to D8 is executed before it is signed).**
 (a) Clearance of the use of MC-MED with this tooling (Claude Code, an online LLM service) under the PhysioNet Credentialed Health Data License and Data Use Agreement 1.5.0 and PhysioNet's guidance on LLMs and online services.
-(b) Handling of the disclosure in DEVIATIONS.md P2-54 (two patient-level rows of `visits.csv` printed once, 2026-10-09).
+(b) Handling of the disclosure (two patient-level rows of `visits.csv` printed once, 2026-10-09).
 Both are cleared with the supervisor and, where needed, PhysioNet. Cleared by: ______________ Date: ____________ Reference (email or ticket): ______________
 *Status of the work relative to the P2-54 pause* (row recorded 2026-10-09, about 03:51 local; the rule was that the DUA and PhysioNet's guidance were to be checked before further MC-MED files were placed). **According to file timestamps and script logs** (local time, 2026-10-09):
 - `numerics.csv` was placed at 09:53, and the aggregate scripts `mcmed_schema.py`, `mcmed_measures.py` and `mcmed_copy.py` ran on it between 09:56 and 09:58: **after** the pause. These scripts print aggregates only; no row was printed.

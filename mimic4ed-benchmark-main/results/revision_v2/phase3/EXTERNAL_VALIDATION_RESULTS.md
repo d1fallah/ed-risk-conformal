@@ -10,7 +10,7 @@ Hardware and versions of this run: CPU Intel64 Family 6 Model 151 Stepping 5, Ge
 
 ## 2. Cohorts and outcome H (D1, D1a)
 
-**MIMIC rule T** (first care unit after the ED is an intensive or coronary care unit; any other first unit makes the admission not direct): 15754 direct ICU admissions among 343153 paper-eligible stays; unknown/empty first unit: 0. ICU units used: Cardiac Vascular Intensive Care Unit (CVICU), Coronary Care Unit (CCU), Intensive Care Unit (ICU), Medical Intensive Care Unit (MICU), Medical/Surgical Intensive Care Unit (MICU/SICU), Neuro Surgical Intensive Care Unit (Neuro SICU), Surgical Intensive Care Unit (SICU), Trauma SICU (TSICU). **Clarification**: the spec's literal list (`icustays.first_careunit` values) also contains floor, step-down and PACU units and would give 81396 direct ICU admissions; it was not used (DEVIATIONS P2-56). Rule F (fallback): 16506 direct; ICU intimes before ED outtime: 0; before ED intime: 0. T and F agree on 340771 stays (T not F: 815; F not T: 1567). The benchmark's `outcome_icu_transfer_12h` has 19246 positives in the same cohort (no time window).
+**MIMIC rule T** (first care unit after the ED is an intensive or coronary care unit; any other first unit makes the admission not direct): 15754 direct ICU admissions among 343153 paper-eligible stays; unknown/empty first unit: 0. ICU units used: Cardiac Vascular Intensive Care Unit (CVICU), Coronary Care Unit (CCU), Intensive Care Unit (ICU), Medical Intensive Care Unit (MICU), Medical/Surgical Intensive Care Unit (MICU/SICU), Neuro Surgical Intensive Care Unit (Neuro SICU), Surgical Intensive Care Unit (SICU), Trauma SICU (TSICU). **Clarification**: the spec's literal list (`icustays.first_careunit` values) also contains floor, step-down and PACU units and would give 81396 direct ICU admissions; it was not used. Rule F (fallback): 16506 direct; ICU intimes before ED outtime: 0; before ED intime: 0. T and F agree on 340771 stays (T not F: 815; F not T: 1567). The benchmark's `outcome_icu_transfer_12h` has 19246 positives in the same cohort (no time window).
 
 | MIMIC role | paper-eligible stays | H-eligible stays | H positives (rule T) | prevalence | positives, benchmark rule, same window | positives, rule F | paper primary-outcome positives |
 |---|---|---|---|---|---|---|---|
@@ -137,7 +137,7 @@ Coverage by block of the MC-MED online stream (marginal / class 1; blocks of arr
 - The optional chronological-block ordering of the MC-MED stream (`split_chrono_*.csv`) was not run (the spec adds it only if the supervisor asks).
 - With-count models cannot be scored on MC-MED (no comorbidity count); they are scored on MIMIC only (section 4).
 - MIMIC cohort for H: the paper's 2 h eligible stays, minus direct-ICU stays whose admission time is at or before L. The paper's eligibility is stricter than MC-MED's (it also drops deaths and non-direct ICU stays at or before L), so the cohorts differ slightly in construction.
-- The ICU unit list of rule T is restricted to intensive and coronary care units (see section 2 and DEVIATIONS P2-56).
+- The ICU unit list of rule T is restricted to intensive and coronary care units (see section 2).
 - MC-MED dates (shifted into 2150 to 2350) overflow nanosecond timestamps; every visit's times were re-anchored to a fixed date for the sequence builder, preserving all intervals from arrival.
 - Calibration of the primary outcome is not assessed (H is a different outcome); slope and intercept are for comparing sites only.
 

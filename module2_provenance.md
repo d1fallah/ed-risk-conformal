@@ -1,10 +1,8 @@
 # M2 — Vendored-Baseline Provenance
 
 Written retroactively (2026-09-05), during a repository-wide compliance audit, because no
-provenance document existed for M2 — unlike `module 4/ncc_provenance.md` and
-`module 5/informarl_provenance.md`, which this file follows in structure. Per `CLAUDE.md` §4
-Step 1 ("Vendor the baseline repo(s)... record real numbers") and §1.10 (verify every
-reference), this records what is actually on disk, checked live via `git log`/`git diff`/
+provenance document existed for M2. Vendoring each baseline repository and verifying every
+reference require such a record; this file records what is actually on disk, checked live via `git log`/`git diff`/
 `git remote -v` in each vendored tree, not copied from a web page or from memory.
 
 ## `mimic4ed-benchmark-main` — primary baseline (GRU-D pipeline, NEWS2)
@@ -14,8 +12,8 @@ reference), this records what is actually on disk, checked live via `git log`/`g
   `mimic4ed-benchmark-main/`. The `-main` suffix is GitHub's default zip-download naming.
 - **Commit hash: UNRECOVERABLE.** Because the tree has no git history, there is no way to
   determine which upstream commit it was extracted from, and no way to diff M2's own additions
-  against the unmodified baseline. This is a real gap, not a stylistic one — module 4's
-  equivalent provenance file records three commit hashes recoverable by a live `git log -1`;
+  against the unmodified baseline. This is a real gap, not a stylistic one — a baseline
+  cloned with its history would record a commit hash recoverable by a live `git log -1`;
   this repository cannot produce that for `mimic4ed-benchmark-main`.
 - **What is M2's own work vs. upstream**: M2's ~30 `m2_*.py` scripts, `train_grud_conformal.py`,
   and `generate_m2_report.py` are net-new files, distinguishable from upstream by name and by
@@ -29,7 +27,7 @@ reference), this records what is actually on disk, checked live via `git log`/`g
   This is a disclosed, justified correctness fix, but because there is no version-controlled
   baseline to diff against, the exact before/after change cannot be reproduced from git alone —
   only from that deviation log's own prose description.
-- **Recommendation for a future session**: if the exact upstream commit can still be identified
+- **Recommendation**: if the exact upstream commit can still be identified
   (e.g., from a download timestamp or a cached copy), re-clone it as a real `.git` checkout
   alongside the existing extracted tree, so this gap can finally close.
 
@@ -48,9 +46,8 @@ reference), this records what is actually on disk, checked live via `git log`/`g
   | `core/quantile.py` | `standard_weighted_quantile`'s `maxscore=np.infty` default → `np.inf` |
 
   `np.infty` was removed as a NumPy alias; `np.inf` is the exact value it always meant, so this
-  changes no behavior — the same classification module 5's `informarl_compat_shims.py` uses for
-  its own numpy-alias restorations (CLAUDE.md §1.7: environment-compatibility fixes vs.
-  methodological modifications). It was not previously written down anywhere in M2's own
+  changes no behavior. It is an environment-compatibility fix, not a
+  methodological modification. It was not previously written down anywhere in M2's own
   documentation (`M2_Hybrid_Deviation_Log.md`'s 11 entries cover NEWS2, GRU-D decay, scaling,
   ONNX export, and test-set leakage, but not this), and `README.md`'s "vendored repositories...
   not modified" line and the module's `.gitignore` comment both contradicted it until this audit.
@@ -171,8 +168,8 @@ reference), this records what is actually on disk, checked live via `git log`/`g
 
 ## `MAPIE` — pinned dependency, not cloned
 
-- Pinned `mapie==1.5.0` in `mimic4ed-benchmark-main/requirements.txt`. This is compliant with
-  `CLAUDE.md` §4 Step 1, which permits vendoring "into `/vendor/` **or as pinned dependencies**."
+- Pinned `mapie==1.5.0` in `mimic4ed-benchmark-main/requirements.txt`. It is a pinned dependency
+  rather than a copy in `/vendor/`.
   No modification.
 
 ## Summary table

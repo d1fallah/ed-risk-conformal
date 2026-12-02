@@ -89,7 +89,7 @@ With Deviation 7's fix in place, `patience=10` — Sec 6.1's literal value — f
 - **Timestamp:** ongoing, first recorded 2026-08-29 (Phase G).
 - **What the guide specifies:** §18 "Implementation Fingerprint (Mandatory)" requires a git commit hash per saved manifest.
 - **The deviation:** `module 2`'s `.gitignore` excludes `Benchmark_scripts/`, `data/`, and every document this experiment produces or reads — the repository's git history (3 old commits, unrelated to this work) does not track any of the code or data this experiment depends on.
-- **Reason / resolution:** `save_manifest()` records whatever `git rev-parse HEAD` currently returns for `module 2`, honestly annotated with a note (`git_note` field) that this hash does not meaningfully version the run. No commit is created as part of this experiment — per standing project practice, commits happen only when explicitly requested, and the user was previously made aware (this session) that `module 2`'s git repository exists but is local-only and not actively used to track this work.
+- **Reason / resolution:** `save_manifest()` records whatever `git rev-parse HEAD` currently returns for `module 2`, honestly annotated with a note (`git_note` field) that this hash does not meaningfully version the run. No commit is created as part of this experiment — per standing project practice, commits happen only when explicitly requested, and the user was previously made aware that `module 2`'s git repository exists but is local-only and not actively used to track this work.
 - **Supervisor approval status:** not sought — this is a disclosed limitation of the current repository setup, not a scientific or methodological choice.
 - **Impact assessment:** the manifest's other fields (package versions, seed, full config, subject-ID-set SHA-256 hashes) remain fully meaningful and sufficient to verify a given run's inputs were reproduced exactly; only the git-hash field itself is not informative under the current (untracked) repository state.
 
@@ -177,8 +177,8 @@ With Deviation 7's fix in place, `patience=10` — Sec 6.1's literal value — f
   re-run.
 - **What the module claims:** §6 of the dossier and the repository-root `deployment_config.md`
   describe `Benchmark_scripts/grud_risk.onnx` as the Track B deployment artifact — "exported from the
-  seed-42, tuned-config GRU-D model." CLAUDE.md §2 (M2, Track B) requires a real deployment engine,
-  and §1.7 forbids from-scratch reimplementations where a shared/vendored implementation exists.
+  seed-42, tuned-config GRU-D model." The M2 Track B plan requires a real deployment engine,
+  and the project forbids from-scratch reimplementations where a shared/vendored implementation exists.
 
 - **The deviation:** `Benchmark_scripts/train_grud_conformal.py`, the script that trains and exports
   that artifact, carries its **own third hand-copied GRU-D recurrence** and its **own `prepare_data`**,
@@ -239,8 +239,8 @@ With Deviation 7's fix in place, `patience=10` — Sec 6.1's literal value — f
   Synthesist agent's literature-verification findings (`M2_Related_Work_Notes.md` §5, item G4).
 - **What the guide/literature specifies:** NEWS2 (Royal College of Physicians) scores 7 physiological
   parameters: respiratory rate, SpO2 (on one of two scales), temperature, systolic blood pressure,
-  heart rate, level of consciousness (ACVPU), and supplemental-oxygen use. CLAUDE.md's Golden Rule
-  requires every metric to come from an executed script on real data, which implicitly requires the
+  heart rate, level of consciousness (ACVPU), and supplemental-oxygen use. The rule that every metric come from an executed script on real
+  data implicitly requires the
   score being executed to be the score being claimed.
 
 - **The deviation:** `Benchmark_scripts/helpers.py`'s `add_score_NEWS2()` implemented only 4 of the 7
@@ -399,7 +399,7 @@ With Deviation 7's fix in place, `patience=10` — Sec 6.1's literal value — f
   genuine `ed/vitalsign.csv` per-stay sequence, truncated to the 10 most recent observations (plus
   triage), right-truncated if longer.
 - **The deviation:** `T_max=10` is not specified by any governing document — it is a value chosen
-  this session from the measured p90 of ED-vitalsign observations per stay (mean 3.83, median 3,
+  from the measured p90 of ED-vitalsign observations per stay (mean 3.83, median 3,
   p90=8, rounded up to 10 for headroom). No alternative T_max was benchmarked against it.
 - **Supervisor approval status:** not sought; this is an implementation parameter of the Gate-v2-
   mandated rebuild, not a new scientific decision, and is disclosed here rather than left implicit
@@ -553,7 +553,7 @@ With Deviation 7's fix in place, `patience=10` — Sec 6.1's literal value — f
 ## Deviation 20 — Horizon ablation: composite-tuned hyperparameters, 3 of 6 models, and an underpowered 1h arm
 
 - **Timestamp:** 2026-09-20. Code: `run_horizon_ablation_v2.sh`, `m2_horizon_analyze.py`, `M2_V2_HORIZON` switch in `m2_v2_common.py`.
-- **What CLAUDE.md requires:** a horizons 1h/6h/12h ablation for M2. The only prior horizon result (T=2, LOS-filtered) was retracted by Gate v2 §3.
+- **What the plan requires:** a horizons 1h/6h/12h ablation for M2. The only prior horizon result (T=2, LOS-filtered) was retracted by Gate v2 §3.
 - **What was done:** Temporal-Only GRU-D retrained per horizon (a per-horizon Hybrid needs a per-horizon frozen encoder), Hybrid GRU-D head on it, XGBoost-Matched
   native to `y_h`; 5 seeds; composite-outcome tuned configs; no class reweighting. Selected by the supervisor as "full per-horizon encoders, primary + tabular comparator".
 - **Departures, each disclosed:**

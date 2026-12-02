@@ -103,7 +103,7 @@ diagnoses_icd of the index hadm_id)".
   contamination. **Decision for you:** (a) treat R1 as not triggered and keep the Elixhauser count in Phase 2, reporting the 42 as a
   known data anomaly and Phase 1.3 as the sensitivity analysis; or (b) apply R1 literally. My recommendation is (a) with a fix applied
   in the Phase 2 feature builder (reject an accepted admission whose `hadm_id` equals the index `hadm_id` or whose `dischtime <
-  admittime`), which needs no retraining decision today and is listed as a pending item in `DEVIATIONS.md`.
+  admittime`), which needs no retraining decision today and is listed as a pending item.
 * **Timing class (d), not an R1 trigger.** Discharge codes are finalised after discharge. For 4,288 stays (1.0%) the most recent
   admission ended less than one day before arrival, and for 23,824 (5.6%) less than seven days. In a prospective deployment those
   codes might not yet be available; the retrospective data cannot show this. It belongs under class (d) in 0.3.

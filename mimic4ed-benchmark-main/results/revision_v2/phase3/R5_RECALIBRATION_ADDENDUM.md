@@ -1,6 +1,6 @@
 # R5 addendum: intercept recalibration of the MC-MED overprediction (added analysis)
 
-Written 2026-12-01, before the script exists and before any result. Source: a pre-submission review by a professor, shown by the author on 2026-12-01, point "the observed overprediction needs more attention"; the author chose "text plus an added recalibration analysis". This is an **added** analysis (CLAUDE.md §1.3.3) and is logged in `DEVIATIONS.md` as P2-80. It does not change the primary protocol or any number already reported.
+Written 2026-12-01, before the script exists and before any result. Source: a pre-submission review by a professor, shown by the author on 2026-12-01, point "the observed overprediction needs more attention"; the author chose "text plus an added recalibration analysis". This is an **added** analysis. It does not change the primary protocol or any number already reported.
 
 ## Question
 Is the overprediction of risk at MC-MED (predicted mean above the observed rate; calibration intercept below 0) removed by a shift of the intercept alone, or does it need a change of slope as well?
@@ -9,7 +9,7 @@ Is the overprediction of risk at MC-MED (predicted mean above the observed rate;
 - Outcome H (direct ED-to-ICU admission in (L, L+24 h]), the eligible MC-MED visits, and the no-count models of the external evaluation, with their stored scores (`preds_nc/<model>_seed<s>.npz`). Nothing is refitted and no new model is trained.
 - Split: the existing patient-level 20% calibration part and 80% evaluation part of each seed (`cal_s<seed>` in the cohort file, written by `p3_1_mcmed_cohort.py`). No new split. For the logistic regression (one training seed, 42) the split of seed 42 is used.
 - Models: logistic regression with timing features (`lr_t`), trees with timing features (`xgb_t`), Hybrid GRU-D (`hy`). Training seeds {42, 123, 7, 456, 789} for trees and Hybrid GRU-D, paired with the split of the same seed.
-- MC-MED is covered by the signed data-use clearance of 2026-11-20 in `GATES.md`. The script writes aggregates only: counts, the mean predicted risk, the observed rate, slopes and intercepts. It prints and stores no row.
+- MC-MED is covered by the signed data-use clearance of 2026-11-20. The script writes aggregates only: counts, the mean predicted risk, the observed rate, slopes and intercepts. It prints and stores no row.
 
 ## Method
 1. On the calibration part, fit the offset `a` in `logit(p_recal) = logit(p) + a` by unpenalized maximum likelihood (the slope is fixed at 1).

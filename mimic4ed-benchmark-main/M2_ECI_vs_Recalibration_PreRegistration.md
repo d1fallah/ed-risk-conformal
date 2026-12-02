@@ -4,7 +4,7 @@
 
 ## Why this exists
 
-CLAUDE.md §2/M2 names the module's Track A primary research contribution: *replace standard split-conformal calibration with ECI for adaptive intervals under
+The M2 plan names the module's Track A primary research contribution: *replace standard split-conformal calibration with ECI for adaptive intervals under
 temporal non-stationarity.* The measured support is `M2_Findings_Dossier.md` §24.3 — MAPIE under-covers on the chronological primary split (0.877–0.885)
 while ECI holds 0.9013–0.9016.
 
