@@ -8,16 +8,26 @@ The study is Module 2 of the SihhaDZ research project.
 
 **For reviewers.** [Supplementary Material (PDF)](paper-m2-ev/supplement.pdf) and [TRIPOD+AI checklist (PDF)](paper-m2-ev/tripod_checklist.pdf). Both are prebuilt PDFs.
 
-The submission verifier is `mimic4ed-benchmark-main/src/revision_v2/paper_v2/verify_assets_v3.py`. It replays every recorded value
-against the frozen evidence and needs the withheld inputs described under Reproducing.
+**Reviewer quick check (no GPU, no credentialed data, under a minute on a laptop CPU).** After `pip install -r mimic4ed-benchmark-main/requirements.txt`:
+
+```bash
+bash reproduce_paper.sh
+```
+
+It runs the regression tests of the verifier and then `verify_assets_v3.py --reviewer`. The verifier checks the SHA-256 of every frozen
+evidence file in this repository, replays every number recorded from those files, and checks that each printed value appears in the
+number macros and tables. The MC-MED evidence (`ph3_*.json`) and the main-manuscript sources are withheld, so the run ends with
+`PASS (0 problems); partial, reviewer mode` and names the skipped files: the MC-MED numbers are checked against the macros and tables,
+but they are not re-read from their withheld sources. Expected on this repository: 3,137 records replayed, 1,458 from 9 MC-MED files skipped.
 
 **Current artifacts.** `paper-m2-ev/` holds the current submission artifacts: the supplement and the TRIPOD+AI checklist as prebuilt PDFs with their LaTeX sources, the number macros, and the generated tables.
 
 **Status.** The manuscript is being prepared for submission to the IEEE Journal of Biomedical and Health Informatics. A citation
 entry will be added here once a preprint or article exists. The LaTeX sources of the supplement, the number macros and the generated
 tables are in `paper-m2-ev/`. The main-manuscript LaTeX sources (`main.tex`, `sections/00_*` to `06_*`) are withheld during peer
-review, and `main.aux` is not shipped. `build_local.sh` and the manuscript-level checks of `verify_assets_v3.py` need these sources,
-so they cannot run from this repository alone.
+review, and `main.aux` is not shipped. `build_local.sh` and the manuscript-level check of `verify_assets_v3.py` (the support of the
+Abstract, Discussion and Conclusion) need these sources, so they cannot run from this repository alone. The reviewer mode reports that
+check as skipped.
 
 ## What the study asks
 
@@ -156,7 +166,8 @@ python verify_assets_v3.py       # submission verifier: replays every recorded v
 
 The prebuilt `supplement.pdf` and `tripod_checklist.pdf` are in `paper-m2-ev/`. `paper-m2-ev/build_local.sh` rebuilds them but needs the withheld main-manuscript sources (the supplement cross-references `main.aux`). The evidence behind `gen_assets_v3.py` and
 `verify_assets_v3.py` (`ph3_*.json`) comes from MC-MED and is not in this repository: regenerating it needs credentialed MC-MED
-access and the scripts in `results/revision_v2/phase3/`, so without it these two scripts cannot run.
+access and the scripts in `results/revision_v2/phase3/`, so without it `gen_assets_v3.py` cannot run and `verify_assets_v3.py` runs
+only in reviewer mode (`--reviewer`, used by `reproduce_paper.sh` at the top of this repository).
 
 ## Licenses and third-party code
 

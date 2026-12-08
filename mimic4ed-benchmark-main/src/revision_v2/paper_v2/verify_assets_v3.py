@@ -13,6 +13,13 @@ Independent re-verification of the assets of the external-validation draft (pape
 5. Every number in the Abstract, Discussion and Conclusion of the submitted paper is also used or shown in the submitted main text or supplement
    (not only in the extended version), no sentence there rests on a pointer to the extended version, and every reference resolves.
 Exit status 1 on any failure.
+
+Reviewer mode (--reviewer; added 2026-12-08, DEVIATIONS P2-111, regression test test_verify_v3_reviewer.py) is for the public repository, which
+withholds the MC-MED evidence (results/revision_v2/evidence/ph3_*.json) and the main-manuscript sources. Only in that mode, and only for a file
+that is absent AND whose flat name matches ph3_*.json: the manifest check of that file and the replay of the records read from it are skipped and
+counted, while the printed value of every such record is still checked against the macro files and tables. If main.tex is absent, the macro-use
+scan leaves it out and the submitted-support check (5) is skipped. Every other check runs as in the default mode: any other missing or changed file,
+and any present ph3_*.json that differs from the manifest, still fails. Without --reviewer the verifier behaves exactly as before.
 """
 import glob
 import hashlib
@@ -45,6 +52,16 @@ def sha(p):
 def check(c, msg):
     if not c:
         fails.append(msg)
+
+
+# reviewer mode (see the docstring): only absent MC-MED evidence files with a flat ph3_*.json name may be skipped
+WITHHELD_EVIDENCE = re.compile(r"ph3_[A-Za-z0-9_]+\.json")
+REVIEWER = False
+skipped = {"files": [], "records": 0, "main": False}
+
+
+def withheld(name):
+    return REVIEWER and WITHHELD_EVIDENCE.fullmatch(name) is not None and not os.path.exists(os.path.join(PD.EVIDENCE_DIR, name))
 
 
 def submitted_support_check(paper=None, prov_dir=None, report=None):
@@ -109,10 +126,19 @@ def submitted_support_check(paper=None, prov_dir=None, report=None):
     print(f"submitted-support check: {n_macro} macro uses in the Abstract, Discussion and Conclusion tested against the submitted main text and supplement")
 
 
-def main():
+def main(argv=None):
+    global REVIEWER
+    argv = sys.argv[1:] if argv is None else argv
+    REVIEWER = "--reviewer" in argv
+    skipped["files"], skipped["records"], skipped["main"] = [], 0, False
+    if REVIEWER:
+        print("reviewer mode: absent MC-MED evidence files (ph3_*.json) and absent main-manuscript sources are skipped and reported")
     man = json.load(open(os.path.join(PD.EVIDENCE_DIR, "MANIFEST.json")))
     for name, rec in man["files"].items():
         p = os.path.join(PD.EVIDENCE_DIR, name)
+        if withheld(name):
+            skipped["files"].append(name)
+            continue
         check(os.path.exists(p) and sha(p) == rec["sha256"], f"evidence file changed or missing: {name}")
         src = rec["source"]
         sp = os.path.join(PD.ROOT, src) if not src.startswith("results/") else os.path.join(PD.ROOT, src)
@@ -129,7 +155,15 @@ def main():
         texts[asset] = tex
         for r in d["records"]:
             n_rec += 1
-            if r["kind"] == "value":
+            if r["kind"] == "value" and withheld(r["artifact"]):
+                # raw value not replayable here; the printed value must still be in the macro file or table
+                skipped["records"] += 1
+                f = r["formatted"]
+                if asset in MACRO_FILES:
+                    check(("{" + f + "}") in tex, f"rv_numbers.tex lacks value {f} ({r['pointer']})")
+                elif not is_fig and "not displayed" not in (r.get("note") or "") and f not in tex:
+                    check(False, f"{asset}.tex lacks formatted value {f} ({r['pointer']})")
+            elif r["kind"] == "value":
                 raw = PD.resolve_pointer(PD._load_json(r["artifact"]), r["pointer"])
                 check(raw == r["raw"], f"{asset}: raw value differs for {r['artifact']}{r['pointer']}")
                 check(PD._fmt(raw, r["fmt"]) == r["formatted"], f"{asset}: formatted differs for {r['pointer']}")
@@ -162,7 +196,10 @@ def main():
     used = set()
     # both versions: the submitted paper and the extended version (paper-m2-rev/extended), which share floats/ and rv_numbers.tex
     section_files = glob.glob(os.path.join(PAPER, "sections", "*.tex"))
-    for f in section_files + glob.glob(os.path.join(PAPER, "floats", "*.tex")) + [os.path.join(PAPER, "main.tex"), os.path.join(PAPER, "supplement.tex")]:
+    main_tex = os.path.join(PAPER, "main.tex")
+    skipped["main"] = REVIEWER and not os.path.exists(main_tex)
+    tops = ([] if skipped["main"] else [main_tex]) + [os.path.join(PAPER, "supplement.tex")]
+    for f in section_files + glob.glob(os.path.join(PAPER, "floats", "*.tex")) + tops:
         used |= set(re.findall(r"\\(RV[A-Za-z]+)", open(f, encoding="utf-8").read()))
     for m in sorted(used - defined):
         check(False, f"macro used but not defined: \\{m}")
@@ -184,11 +221,18 @@ def main():
             for tok in re.findall(r"(?<![A-Za-z\\{])\d[\d,\.]*\d|\b\d\b", s):
                 if not allow.match(tok) and not re.match(r"^\d$", tok):
                     check(False, f"{os.path.basename(f)}:{i}: possible hand-typed number {tok!r}")
-    submitted_support_check()
-    print(f"records replayed: {n_rec}; macros defined {len(defined)}, used {len(used)}; section files scanned {len(section_files)}")
+    if skipped["main"]:
+        print("submitted-support check: skipped (main-manuscript sources are not in this repository)")
+    else:
+        submitted_support_check()
+    print(f"records replayed: {n_rec - skipped['records']}; macros defined {len(defined)}, used {len(used)}; section files scanned {len(section_files)}")
+    partial = REVIEWER and (skipped["files"] or skipped["records"] or skipped["main"])
+    if partial:
+        print(f"reviewer mode: {len(skipped['files'])} MC-MED evidence files withheld ({', '.join(sorted(skipped['files']))}); "
+              f"{skipped['records']} records read from them not replayed (printed values still checked against macro files and tables)")
     for m in fails[:80]:
         print("FAIL:", m)
-    print("RESULT:", "FAIL" if fails else "PASS", f"({len(fails)} problems)")
+    print("RESULT:", "FAIL" if fails else "PASS", f"({len(fails)} problems)" + ("; partial, reviewer mode" if partial else ""))
     sys.exit(1 if fails else 0)
 
 
