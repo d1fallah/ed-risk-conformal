@@ -124,7 +124,7 @@ def table_timing_slim():
         ["Disposition, admission, ICU transfer and death times", T + "{edstays}, " + T + "{admissions}, " + T + "{icustays}", "(c)", "outcome definition only"],
     ]
     body = "\n".join(" & ".join(r) + NL for r in rows)
-    tex = ("\\begin{table*}[t]\n\\centering\n\\caption{Timing audit of the model inputs against the landmark $L$. Classes: (a) available at or before arrival; (b) charted between arrival and $L$; "
+    tex = ("\\begin{table*}[t]\n\\centering\n\\caption{Timing audit of the model inputs against the landmark $L$. Classes: (a) available at arrival (triage values carry no timestamp and are anchored at arrival); (b) charted between arrival and $L$; "
            "(c) available only after $L$; (d) ambiguous. Documentation time is when a value was entered, which can be later than when it was measured. MIMIC-IV-ED, retrospective single-center proxy.}\n"
            "\\label{tab:timing}\n\\footnotesize\n\\begin{tabular}{p{4.2cm}p{6.0cm}p{1.3cm}p{4.2cm}}\n\\toprule\nInput & Source and timestamp & Class & Used by \\\\\n\\midrule\n"
            + body + "\n\\bottomrule\n\\end{tabular}\n\\end{table*}\n")

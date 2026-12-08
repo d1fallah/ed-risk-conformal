@@ -324,7 +324,8 @@ def discrimination_merged():
     assert (n_a, n_b) == (9, 6), (n_a, n_b)
     cap = ("Discrimination and calibration: two-hour landmark (A) and external evaluation on MC-MED (B). Mean over five seeds; AUROC with the patient-cluster bootstrap 95\\% CI of the seed-averaged value; "
            "Seed SD: none for logistic regression and NEWS2. Sec.: AUROC for the secondary outcome. A: primary outcome $Y_L$; slope and intercept are means over seeds (observed event rate 7.8\\%). "
-           "B: Difference is MC-MED minus MIMIC-IV-ED (descriptive); AUPRC is not compared across sites; slope and intercept from the seed-averaged probability. " + PROXY2 + ".")
+           "B: Difference is MC-MED minus MIMIC-IV-ED (descriptive); AUPRC is not compared across sites; slope and intercept from the seed-averaged probability. "
+           "Arrival-landmark rows use all stays eligible at arrival; Section~\\ref{sec:results-discrimination} compares the two landmarks on the \\RVCommonN{} stays eligible at both, and differences are computed before rounding. " + PROXY2 + ".")
     check_numbers_from(cap, caption_of(ta) + note_of(ta) + caption_of(tb))
     title = "Discrimination and Calibration: Two-Hour Landmark (A) and External Evaluation on MC-MED (B)"
     tex = ("\\begin{table*}[t]\n\\centering\n\\small\n\\caption{" + title + "}\n\\label{tab:discrimination}\n\\begin{tabular}{lccccccrc}\n\\toprule\n"
@@ -439,7 +440,7 @@ SUP_CAPS = {
                       "the row for 2020 holds 692 stays dated after the documented coverage, their cause was not determined. " + PROXY + "."),
     "tab_dedup": ("Logistic regression and gradient-boosted trees at the two-hour landmark with the copied triage row and with features removed (test period; same stays, outcome, tuning budget and seeds as "
                   "the primary analysis; AUROC with the patient-cluster bootstrap 95\\% interval, paired for differences; change columns relative to the primary analysis). Copied triage row: the first ED "
-                  "vital-sign row removed when it repeats the triage measurement, 28.5\\% of stays of the fitting subset and 95.1\\% of the test period. " + PROXY + "."),
+                  "vital-sign row removed when it repeats the triage measurement, 28.5\\% of stays of the fitting subset and 95.1\\% of the test period (the denominators differ from those of Table~\\ref{tab:cohort}; Supplementary Methods, Recording practice). " + PROXY + "."),
     "tab_contrasts": ("Pre-specified AUROC contrasts on the test period. Difference: mean $\\pm$ SD over five seeds (training variability); interval: patient-cluster bootstrap 95\\% interval of the seed-averaged "
                       "difference (sampling uncertainty). Holm correction over the five contrasts (smallest attainable adjusted value with 10,000 resamples: 0.0005); a contrast is called significant only if "
                       "it is Holm-significant and all five per-seed intervals exclude zero. " + PROXY + "."),

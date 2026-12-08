@@ -41,7 +41,7 @@ def draw():
         a.errorbar(xs, y, yerr=yerr, marker=mk, ms=4.2, lw=1.2, capsize=1.5, elinewidth=0.6, capthick=0.6, color=cols[k], markeredgecolor="white", markeredgewidth=0.5, label=lab)
     a.plot([0.0005, 0.6], [0.0005, 0.6], color=S.SLATE, lw=0.9, ls=(0, (3, 2)), zorder=1)
     a.set_xscale("log"); a.set_yscale("log")
-    a.set_xlabel("mean predicted risk (decile of predicted risk)", labelpad=4); a.set_ylabel("observed event rate (95% CI)", labelpad=4)
+    a.set_xlabel("mean predicted risk (decile of predicted risk)", labelpad=4); a.set_ylabel("observed rate\n(95% CI)", labelpad=4)
     S.style(a); S.panel(a, "a")
     a.legend(frameon=False, loc="lower right", handlelength=1.6, handletextpad=0.4, borderaxespad=0.3)
 
@@ -70,7 +70,8 @@ def draw():
             want.append(f"{float(ev.get(me, f'/primary_H/{key}/models/{m}/auroc_seed_mean')):.3f}")
     assert got == want, (got, want)
     out = os.path.join(PAPER, "floats", "fig_discrimination.pdf")
-    S.save(fig, out)
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.08)
+    plt.close(fig)
     ev.write_provenance()
     return out
 

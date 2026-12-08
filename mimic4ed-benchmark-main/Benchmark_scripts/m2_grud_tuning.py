@@ -10,8 +10,7 @@ What stays locked (never touched by this script): the Gate-approved feature
 set (7 vitals x 2 timesteps + 24 static features), GRU-D's decay mechanism
 (gamma = exp(-relu(Delta @ W_gamma + b_gamma))), the cohort/patient-level
 split, the outcome definition, ECI_LR=0.05. See M2_Outcome_Definition_Gate.md
-and the approved plan at time of writing
-(C:\\Users\\user\\.claude\\plans\\i-m-building-sihhadz-a-floating-mccarthy.md).
+and the analysis plan in force at the time of writing.
 
 What's tuned: training procedure (class-imbalance weighting, regularization,
 batching, epoch policy) and model capacity (hidden size, classifier-head
